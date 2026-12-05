@@ -1,0 +1,117 @@
+_wiring/product-domains/generate-start-docs.py
+  s_20461a136063dd::t_aaea7c07862242 213-217
+  s_20461a136063dd::t_a47f43561518ef 83
+skills/scripts/validate-domain-model.py
+  s_20461a136063dd::t_775eaf40313a62 482-485
+_templates/product-deployments/deployment_landing_page.html
+  s_20461a136063dd::t_0858149278b86a 393
+_templates/product-bricks/index.html
+  s_20461a136063dd::t_0858149278b86a 3499
+_templates/product-deployments/index.html
+  s_20461a136063dd::t_0858149278b86a 1094
+_templates/product-deployments/landing_page.html
+  s_20461a136063dd::t_0858149278b86a 811
+_templates/customers/landing_page.html
+  s_20461a136063dd::t_5136e7e769adb7 465-466,496-497,601-605
+  s_20461a136063dd::t_0f7eaff17ef73f 463,576-580,583-598
+  s_20461a136063dd::t_0858149278b86a 476
+  s_20461a136063dd::t_44b01b40969ea0 460-462,464,581-582,599-600
+_wiring/tutorial_model.py
+  s_20461a136063dd::t_59f6a3dc6ff0a6 82-93,128-138
+  s_20461a136063dd::t_31dcdc2fa23015 22-23
+  s_20461a136063dd::t_5136e7e769adb7 52-81
+_config/scripts/image-generation/README.md
+  s_20461a136063dd::t_6288329fa8f993 124-125,132,142,144
+  s_20461a136063dd::t_89f4fc218464ca 24
+skills/edit-customers/SKILL.md
+  s_20461a136063dd::t_44b01b40969ea0 136-137
+  s_20461a136063dd::t_0f7eaff17ef73f 113-122,134-135
+  s_20461a136063dd::t_ef6d5ffb2736fa 138
+tests/test_tutorial.py
+  s_20461a136063dd::t_547195eb7d2330 113-114
+  s_20461a136063dd::t_e4ae97145733af 107-112,115-116,124-130
+  s_20461a136063dd::t_98bcb97d708fc6 117-123
+_config/_schema/customers.schema.json
+  s_20461a136063dd::t_7eff79469bbd4c 30-77
+  s_20461a136063dd::t_a8e993b43913f8 29,78-80
+_templates/residuality/index.html
+  s_20461a136063dd::t_0858149278b86a 23
+README.md
+  s_20461a136063dd::t_c4960db021ed6d 92
+  s_20461a136063dd::t_7a253583f32888 94-96
+  s_20461a136063dd::t_7da3c844c07344 93
+  s_20461a136063dd::t_7d1e5d5335cf93 97
+_templates/product-bricks/data_asset_landing_page.html
+  s_20461a136063dd::t_0858149278b86a 290
+_wiring/product-domains/generate-customers-docs.py
+  s_20461a136063dd::t_43c41c4a7221d2 201
+  s_20461a136063dd::t_5136e7e769adb7 16,187-189
+_wiring/product-domains/generate-tutorial-docs.py
+  s_20461a136063dd::t_5136e7e769adb7 11-15,45,47,56-57,91-92
+  s_20461a136063dd::t_59f6a3dc6ff0a6 61-73,165
+  s_20461a136063dd::t_5e6ba01033f0f9 54-55
+  s_20461a136063dd::t_31dcdc2fa23015 86
+  s_20461a136063dd::t_6ca3a1507c7951 84
+_config/product-domains/start/apps.json
+  s_20461a136063dd::t_aaea7c07862242 12-22
+  s_20461a136063dd::t_6c8dcb9681b26d 11
+_templates/competition/index.html
+  s_20461a136063dd::t_0858149278b86a 335
+_templates/product-bricks/brick_landing_page.html
+  s_20461a136063dd::t_0858149278b86a 729
+_templates/product-bricks/stream_landing_page.html
+  s_20461a136063dd::t_0858149278b86a 550
+_config/scripts/image-generation/test_tutorial_images.py
+  s_20461a136063dd::t_de634c0b0e09a7 115-137
+_templates/customers/index.html
+  s_20461a136063dd::t_0f7eaff17ef73f 187,207-211,704-709,712-713,716-717,719,822-824
+  s_20461a136063dd::t_0858149278b86a 498
+  s_20461a136063dd::t_a4102099be5e19 519,535,570-595,615-690,1161
+  s_20461a136063dd::t_211651e4647793 162-163,172-173,178,182-186,188,192,196-197,212-216,218-225,455-460,820,825-827,834
+  s_20461a136063dd::t_44b01b40969ea0 198-206,691,710-711,714-715,718,720
+  s_20461a136063dd::t_94d7aafa2e7350 171,179-180,217,692,721
+_config/scripts/image-generation/generate_tutorial_images_gemini_nanobanana_api.py
+  s_20461a136063dd::t_31dcdc2fa23015 59,169-179,181-182
+  s_20461a136063dd::t_ee9abe6259a8c0 180,183
+_templates/tutorial/style.css
+  s_20461a136063dd::t_e50a70a82fac64 31-33
+_wiring/generate-start-apps-docs.py
+  s_20461a136063dd::t_b28add678d95ae 95-96,143
+skills/create-domain-tutorial/references/tutorial-format.md
+  s_20461a136063dd::t_89f4fc218464ca 96-99,110,114
+  s_20461a136063dd::t_9cdef72bab3f50 20
+  s_20461a136063dd::t_48c44e283f68a8 19
+_templates/start/package.html
+  s_20461a136063dd::t_b28add678d95ae 140
+  s_20461a136063dd::t_1a86132d8a902f 49-50,52-57,63,322
+  s_20461a136063dd::t_8ec88695f20080 297-299
+  s_20461a136063dd::t_7da3c844c07344 46-47,58-59,66-68,71,73,288-289,303
+  s_20461a136063dd::t_0858149278b86a 197
+  s_20461a136063dd::t_45612e11599e9d 60-61
+  s_20461a136063dd::t_7a253583f32888 35-39,51,273-274,276-287,290-296,300-302
+  s_20461a136063dd::t_7bdc57f9ec73cb 48,62,64-65,69-70,72,275,304
+tests/test_cli.py
+  s_20461a136063dd::t_c4960db021ed6d 93-96,98-101
+  s_20461a136063dd::t_233088276fb8a4 97
+_config/_schema/tutorial.schema.json
+  s_20461a136063dd::t_59f6a3dc6ff0a6 40-41
+  s_20461a136063dd::t_31dcdc2fa23015 25-28
+_templates/competition/landing_page.html
+  s_20461a136063dd::t_0858149278b86a 415
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "801c91540a39dddad4a2e3058d35e1d75f1acd89",
+  "prompts": {},
+  "sessions": {
+    "s_20461a136063dd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a1d74cb-abc7-4779-825c-f089cec0049d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Zeljko Obrenovic <zeljkoobrenovic@yahoo.com>"
+    }
+  }
+}
