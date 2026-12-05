@@ -110,6 +110,16 @@ compare `ride-sharing-marketplace` in productscape-examples for modeling depth.
   "id": "ridu",                         // lowercase short stable code
   "name": "Urban Time-Sensitive Rider",
   "description": "…",
+  "customerCount": [                   // optional: rough size of this category
+    { "measures": "market",             // market = everyone of this kind in the addressed market
+      "estimate": "~2,500",             // text; ranges like "10,000–15,000" are fine
+      "unit": "independent record shops", // what is counted (default "customers")
+      "scope": "continental Europe, 2024",
+      "basis": "sourced",               // sourced | estimate (derived) | assumption
+      "note": "…", "sourceTitle": "…", "sourceUrl": "https://…" },
+    { "measures": "served",             // served = customers the brand serves today
+      "estimate": "4,000+", "unit": "retail customers", "basis": "sourced", "…": "…" }
+  ],
   "icon": "ridu.png",                   // file in customers/icons/
   "careAbout": ["…"],                   // list of strings
   "winsThem": ["…"],
@@ -120,6 +130,11 @@ compare `ride-sharing-marketplace` in productscape-examples for modeling depth.
   "productStrategy": { "vision": "…", "timeHorizons": { /* 1/3/5 year */ } }
 }
 ```
+
+`customerCount` is shown on the customers overview card and the persona page, with at most one
+`market` and one `served` entry; never label the brand's own customer base as market size. Add it only
+when you have a defensible rough figure; use `basis: "sourced"` only with a page you read,
+and never present an assumption as sourced.
 
 ### jobsToBeDone[] item
 

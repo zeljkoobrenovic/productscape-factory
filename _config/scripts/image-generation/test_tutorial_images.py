@@ -112,6 +112,29 @@ class TutorialImages(unittest.TestCase):
         self.assertEqual(updated, self.payload)
         self.assertEqual(illustrations.validate_tutorial(self.read(), 'alpha', self.source.parent), [])
 
+    def test_introduction_picture_is_opt_in_uses_the_prose_and_validates(self):
+        self.payload['introduction'] = {
+            'whatItIs': 'A tool library lends drills and ladders to members.',
+            'whyItMatters': 'Most people need a drill for a few minutes a year.',
+            'familiarComparison': 'It is like a book library, but for tools.',
+            'whereComparisonBreaks': 'Tools break and need safety checks.'}
+        self.write()
+        self.assertEqual([t.key for t in illustrations.build_targets_for_file(self.source, self.payload)],
+                         ['reservation', 'loan'])
+        targets = illustrations.build_targets_for_file(self.source, self.payload, section='introduction')
+        self.assertEqual([t.key for t in targets], ['introduction-overview'])
+        for value in ('few minutes a year', 'book library', 'safety checks'):
+            self.assertIn(value, targets[0].prompt)
+        with patch.object(illustrations, 'call_gemini_nanobanana_api',
+                          return_value=illustrations.GeneratedImage(PNG, 'png')) as api:
+            illustrations.run_generation(self.args('--section', 'introduction'), 'test-key')
+            api.assert_called_once()
+        updated = self.read()
+        self.assertEqual(updated['introduction']['media'][0]['src'], 'media/introduction-overview.png')
+        self.assertEqual(illustrations.validate_tutorial(updated, 'alpha', self.source.parent), [])
+        del updated['introduction']['media']
+        self.assertEqual(updated, self.payload)
+
     def test_walkthrough_failure_resumes_its_own_media_without_touching_concepts(self):
         self.add_overview_content()
         self.write()

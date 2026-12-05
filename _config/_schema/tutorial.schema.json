@@ -22,7 +22,10 @@
         "whatItIs": {"$ref": "#/$defs/text"},
         "whyItMatters": {"$ref": "#/$defs/text"},
         "familiarComparison": {"$ref": "#/$defs/text"},
-        "whereComparisonBreaks": {"$ref": "#/$defs/text"}
+        "whereComparisonBreaks": {"$ref": "#/$defs/text"},
+        "title": {"$ref": "#/$defs/text"},
+        "illustrationPrompt": {"$ref": "#/$defs/text"},
+        "media": {"type": "array", "items": {"$ref": "#/$defs/image"}}
       }
     },
     "participants": {
@@ -34,7 +37,8 @@
         "properties": {
           "name": {"$ref": "#/$defs/text"},
           "role": {"$ref": "#/$defs/text"},
-          "caresAbout": {"$ref": "#/$defs/text"}
+          "caresAbout": {"$ref": "#/$defs/text"},
+          "customerIds": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}}
         }
       }
     },

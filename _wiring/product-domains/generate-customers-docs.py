@@ -13,6 +13,7 @@ from generator_common import (
 )
 
 from generator_common import template_path
+from tutorial_model import tutorial_links_by_customer
 
 domain, site_config = load_domain_args()
 enter_docs_root()
@@ -183,7 +184,9 @@ def create_landing_pages(customers, docs_folder, insights):
                                 .replace('${customer_name}', customer['name'])
                                 .replace('${customer}', json.dumps(customer))
                                 .replace('${stream_brick_kinds}', json.dumps(stream_brick_kinds))
-                                .replace('${customer_insights}', json.dumps(customer_insights)))
+                                .replace('${customer_insights}', json.dumps(customer_insights))
+                                .replace('${tutorial_participants}',
+                                         json.dumps(tutorial_links.get(customer['id'], [])).replace('</', '<\\/')))
 
 domain_id = domain['id']
 customers_file_path = domain_source_path(domain_id, 'customers/customers.json')
@@ -195,6 +198,7 @@ insights = load_insights(domain_id)
 links = load_links(domain_id)
 relations = load_relations(domain_id)
 stream_brick_kinds = load_stream_brick_kinds(domain_id)
+tutorial_links = tutorial_links_by_customer(domain_source_path(domain_id))
 
 docs_folder = domain_docs_path(domain_id, 'customers') + '/'
 create_overview_docs(domain, docs_folder, customers, insights, links, relations)

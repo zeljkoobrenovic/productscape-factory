@@ -479,6 +479,10 @@ def validate_cross_references(domain_dir, bricks, errors):
                                 if needed_id and needed_id not in stream_or_brick:
                                     errors.append(f'{domain_dir.name}: customer {customer_id} job {job.get("id", "?")} {needed_key} references missing stream/brick {needed_id}')
                 customer_job_ids[customer_id] = job_ids
+                counts = customer.get('customerCount') or []
+                measures = [c.get('measures') for c in counts if isinstance(c, dict)] if isinstance(counts, list) else []
+                for measure in sorted({m for m in measures if m and measures.count(m) > 1}):
+                    errors.append(f'{domain_dir.name}: customer {customer_id} customerCount has more than one {measure!r} entry')
                 kpi_names = set()
                 kpi_ids = set()
                 pyramids = customer.get('kpiPyramids', {})

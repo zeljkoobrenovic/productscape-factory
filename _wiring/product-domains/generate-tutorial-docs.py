@@ -8,7 +8,11 @@ import re
 from domain_cli import load_domain_args
 from generator_common import domain_docs_path, domain_source_path, template_path
 import project_paths
-from tutorial_model import tutorial_image_path, tutorial_images, validate_tutorial
+from tutorial_model import customer_names, participant_anchors, tutorial_image_path, tutorial_images, validate_tutorial
+
+
+# Heading of the introduction when a tutorial does not give its own `introduction.title`.
+INTRODUCTION_TITLE = 'What this domain does and why it matters'
 
 
 def escape(value):
@@ -38,20 +42,35 @@ def illustration(media, extra_class=''):
             '</figcaption></figure>')
 
 
-def entries(items, title_key, fields):
+def entries(items, title_key, fields, extra=None, anchors=None):
     result = []
-    for item in items:
+    for index, item in enumerate(items):
         content = f'<h3>{escape(item[title_key])}</h3>'
         for key, label in fields:
             if item.get(key):
                 content += labeled(label, item[key]) if label else paragraphs(item[key])
             if key == 'meaning':
                 content += ''.join(illustration(media, 'concept-illustration') for media in item.get('media', []))
-        result.append(f'<div class="entry">{content}</div>')
+        if extra:
+            content += extra(item)
+        anchor = f' id="{escape(anchors[index])}"' if anchors else ''
+        result.append(f'<div class="entry"{anchor}>{content}</div>')
     return ''.join(result)
 
 
-def render_sections(model):
+def persona_links(person, personas):
+    """Link a participant to the customer personas that model it on the Customers pages."""
+    ids = [customer_id for customer_id in person.get('customerIds', []) if customer_id in personas]
+    if not ids:
+        return ''
+    label = 'Customer persona' if len(ids) == 1 else 'Customer personas'
+    links = ''.join(f'<li><a href="../customers/landing_pages/{escape(customer_id)}.html">'
+                    f'{escape(personas[customer_id])}</a></li>' for customer_id in ids)
+    return f'<div class="labeled personas"><p class="label">{label}</p><ul>{links}</ul></div>'
+
+
+def render_sections(model, personas=None):
+    personas = personas or {}
     sections = []
 
     def add(anchor, title, content):
@@ -62,13 +81,15 @@ def render_sections(model):
         add('learning-goals', 'What you will learn', bullet_list(model['learningGoals']))
     intro = model.get('introduction')
     if intro:
-        add('introduction', 'Start with the everyday need',
+        add('introduction', intro.get('title') or INTRODUCTION_TITLE,
             paragraphs(intro['whatItIs']) + paragraphs(intro['whyItMatters']) +
+            ''.join(illustration(media) for media in intro.get('media', [])) +
             '<aside class="example">' + labeled('A familiar comparison', intro['familiarComparison']) +
             labeled('Where the comparison stops', intro['whereComparisonBreaks']) + '</aside>')
     participant_map = ''.join(illustration(media) for media in model.get('participantsOverview', {}).get('media', []))
     add('participants', 'The people involved', participant_map + entries(model.get('participants', []), 'name', [
-        ('role', ''), ('caresAbout', 'What matters to them')]))
+        ('role', ''), ('caresAbout', 'What matters to them')], extra=lambda person: persona_links(person, personas),
+        anchors=participant_anchors(model.get('participants', []))))
     add('concepts', 'The key concepts', entries(model.get('concepts', []), 'term', [
         ('meaning', ''), ('example', 'For example'), ('whyItMatters', 'Why it matters')]))
     if model.get('history'):
@@ -141,7 +162,7 @@ def create_docs(domain):
     template = (templates / 'index.html').read_text(encoding='utf-8')
     style = (templates / 'style.css').read_text(encoding='utf-8')
     tokens = (templates.parent / '_imports/tokens/style.html').read_text(encoding='utf-8')
-    sections = render_sections(model)
+    sections = render_sections(model, customer_names(source.parent.parent))
     has_content = any(anchor != 'learning-goals' for anchor, _, _ in sections)
     status = ''
     if not has_content:

@@ -90,6 +90,15 @@ class ToolkitCLI(unittest.TestCase):
         docs = self.project / 'docs'
         self.assertIn('url=start-packages/overview/index.html', (docs / 'index.html').read_text())
         self.assertIn('sample/test-domain/start/index.html', (docs / 'overview.html').read_text())
+        # Package logos are grayscale by default; "grayscaleLogos": false shows them in colour.
+        page = docs / 'start-packages/overview/index.html'
+        self.assertIn('filter: grayscale(100%);', page.read_text())
+        self.assertNotIn('${icon_filter}', page.read_text())
+        self.assertIn('sokrates-media/flags/1x1/', page.read_text())  # Optional app country flags.
+        package.write_text(json.dumps({'config': {'name': 'Overview', 'description': 'All domains',
+                                                  'grayscaleLogos': False}, 'apps': []}))
+        self.command('build', '--all', launcher=True)
+        self.assertNotIn('grayscale(100%)', page.read_text())
         # Without the overview package the catalog returns to index.html and the stale copy goes.
         package.unlink()
         package.parent.rmdir()

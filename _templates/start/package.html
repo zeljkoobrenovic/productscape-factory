@@ -32,14 +32,45 @@
             padding-top: 10px;
             border: solid lightgrey 1px;
             box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 3px 10px 0 rgba(0, 0, 0, 0.19);
-            display: inline-block;
-            height: 320px;
+            /* At least 320px tall; taller when the content (e.g. many flags) needs it. */
+            display: inline-flex;
+            flex-direction: column;
+            min-height: 320px;
+            box-sizing: border-box;
             width: 230px;
             object-fit: cover;
             text-align: center;
             vertical-align: top;
             border-radius: 12px;
             background-color: white;
+            position: relative;
+        }
+
+        /* The card content is a column, so the flags row sits at the bottom of the card. */
+        .app > a {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 10px;
+        }
+
+        /* A wrapping row, so a long list of countries stays readable. */
+        .flags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin: auto 12px 0;
+            padding: 16px;
+            border-top: 1px dashed lightgrey;
+        }
+
+        .flags img {
+            width: 22px;
+            height: 22px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
         }
 
         .name {
@@ -106,7 +137,7 @@
             border-radius: 4px;
             margin-top: 26px;
             margin-bottom: 20px;
-            filter: grayscale(100%);
+            ${icon_filter}
         }
 
     </style>
@@ -163,6 +194,7 @@
     <a href="../product-deployments/index.html">Products</a>
     <a href="../competition/index.html">Competition</a>
     <a href="../customers/index.html#insights">Insights</a>
+    <a href="../customers/index.html#kpi-tree">KPI Tree</a>
     ${domain_nav_links}
 </nav>
 <div style="margin: 40px">
@@ -238,6 +270,38 @@
             });
         });
 
+        // Optional "country" on an app: an ISO 3166-1 alpha-2 code ("nl"), an object
+        // {"code": "nl", "label": "Headquarters, Haarlem"} explaining the location, or a list of either.
+        const FLAGS_URL = config.flagsBaseUrl || 'https://zeljkoobrenovic.github.io/sokrates-media/flags/1x1/';
+        const regionNames = (() => {
+            try { return new Intl.DisplayNames(['en'], {type: 'region'}); } catch (e) { return null; }
+        })();
+
+        function escapeAttr(value) {
+            return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function countryName(code) {
+            try { return (regionNames && regionNames.of(code.toUpperCase())) || code.toUpperCase(); }
+            catch (e) { return code.toUpperCase(); }
+        }
+
+        function flagsHtml(app) {
+            const entries = (Array.isArray(app.country) ? app.country : [app.country])
+                .map(entry => typeof entry === 'object' && entry !== null
+                    ? {code: String(entry.code || '').trim().toLowerCase(), label: entry.label || ''}
+                    : {code: String(entry || '').trim().toLowerCase(), label: ''})
+                .filter(entry => /^[a-z]{2}(-[a-z]+)?$/.test(entry.code));
+            if (!entries.length) return '';
+            return '<div class="flags">' + entries.map(entry => {
+                // A multi-line label (one location per line) starts on its own line under the country name.
+                const label = String(entry.label);
+                const tip = countryName(entry.code) + (label ? (label.includes('\n') ? ':\n' : ': ') + label : '');
+                return '<img src="' + FLAGS_URL + entry.code + '.svg" alt="' + escapeAttr(tip) + '" title="' +
+                    escapeAttr(tip) + '" loading="lazy" onerror="this.remove()">';
+            }).join('') + '</div>';
+        }
+
         function renderAppCard(app) {
             let html = '<div class="app">';
             if (config.openInNewTab === false || app.openInNewTab === false) {
@@ -255,6 +319,7 @@
             html += '</div>';
             html += '<div><img class="icon" src="' + app.icon + '"></div>';
             html += '<div class="description">' + app.description + '</div>';
+            html += flagsHtml(app);
             html += '</a>';
             html += '</div>';
             return html;

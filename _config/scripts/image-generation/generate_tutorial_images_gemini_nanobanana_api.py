@@ -56,7 +56,7 @@ def parse_args(argv=None):
     scope.add_argument('--domain', help='Domain ID or domain folder; omit to process all tutorials.')
     scope.add_argument('--domain-dir', type=Path, help='Full domain folder; also selects the data project.')
     parser.add_argument('--project', type=Path, help='Data project root (default: current project).')
-    parser.add_argument('--section', choices=('all', 'concepts', 'participants', 'walkthrough'), default='all',
+    parser.add_argument('--section', choices=('all', 'concepts', 'introduction', 'participants', 'walkthrough'), default='all',
                         help='Default: concepts and configured overviews. Select one overview to create it directly.')
     parser.add_argument('--concept', help='One exact concept term or its filename key, shown by --dry-run.')
     parser.add_argument('--limit', type=int, default=0, help='Maximum new images across the selected scope; 0 means all.')
@@ -165,6 +165,21 @@ def build_targets_for_file(path, payload, concept_filter=None, aspect_ratio='16:
             build_concept_prompt(payload, concept, aspect_ratio))
     if concept_filter:
         return targets  # A concept selection never expands into section overviews.
+
+    intro = payload.get('introduction')
+    if section in ('all', 'introduction') and intro and (
+            section == 'introduction' or intro.get('illustrationPrompt') or intro.get('media')):
+        context = ('What it is: ' + intro['whatItIs'] + '\nWhy it matters: ' + intro['whyItMatters'] +
+                   '\nFamiliar comparison: ' + intro['familiarComparison'] +
+                   '\nWhere the comparison stops: ' + intro['whereComparisonBreaks'])
+        scene = intro.get('illustrationPrompt') or (
+            'Show the everyday need this domain serves, from the point of view of the people who feel it, '
+            'and the role the domain plays in meeting it. Use the familiar comparison only if it helps, '
+            'and keep where it stops visible. Use short plain-language labels from the text.')
+        add(intro, 'introduction-overview', 'introduction-overview', 'introduction-overview',
+            intro.get('title') or 'What this domain does and why it matters', 'Introduction: ' + intro['whatItIs'].split('\n')[0][:200],
+            intro['familiarComparison'],
+            build_prompt(payload, 'The everyday need', context, scene, aspect_ratio))
 
     case = payload.get('walkthrough')
     if section in ('all', 'walkthrough') and case and (

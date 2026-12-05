@@ -19,6 +19,8 @@ def tutorial_schema():
 
 def tutorial_media_groups(payload):
     """Yield containers that support illustrations, in reading order."""
+    if isinstance(payload.get('introduction'), dict):
+        yield '$.introduction', payload['introduction']
     if 'participantsOverview' in payload:
         yield '$.participantsOverview', payload['participantsOverview']
     for index, concept in enumerate(payload.get('concepts', [])):
@@ -45,6 +47,48 @@ def tutorial_image_path(tutorial_dir, src):
     if not target.resolve().is_relative_to(root):
         raise ValueError('image path resolves outside the tutorial folder')
     return target
+
+
+def participant_anchors(participants):
+    """Stable, unique page anchors for tutorial participants, derived from their names."""
+    anchors, seen = [], set()
+    for person in participants:
+        base = 'participant-' + (re.sub(r'[^a-z0-9]+', '-', person.get('name', '').lower()).strip('-') or 'entry')
+        anchor, number = base, 2
+        while anchor in seen:
+            anchor, number = f'{base}-{number}', number + 1
+        seen.add(anchor)
+        anchors.append(anchor)
+    return anchors
+
+
+def tutorial_links_by_customer(domain_dir):
+    """Map customer persona ids to the tutorial participants that name them, for reverse links."""
+    path = Path(domain_dir) / 'tutorial/tutorial.json'
+    try:
+        participants = json.loads(path.read_text(encoding='utf-8')).get('participants', [])
+    except (OSError, ValueError, AttributeError):
+        return {}
+    if not isinstance(participants, list):
+        return {}
+    participants = [person for person in participants if isinstance(person, dict)]
+    links = {}
+    for person, anchor in zip(participants, participant_anchors(participants)):
+        for customer_id in person.get('customerIds', []) if isinstance(person.get('customerIds'), list) else []:
+            links.setdefault(customer_id, []).append({'name': person.get('name', ''), 'anchor': anchor})
+    return links
+
+
+def customer_names(domain_dir):
+    """Map customer persona ids to names from the domain's customers.json (empty when absent)."""
+    path = Path(domain_dir) / 'customers/customers.json'
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding='utf-8'))
+    groups = data if isinstance(data, list) else data.get('customers', [])
+    return {customer['id']: customer.get('name', customer['id'])
+            for group in groups if isinstance(group, dict)
+            for customer in group.get('customers', []) if isinstance(customer, dict) and 'id' in customer}
 
 
 def validate_tutorial(payload, domain_id, tutorial_dir=None):
@@ -81,6 +125,17 @@ def validate_tutorial(payload, domain_id, tutorial_dir=None):
             errors.append(f'{path}: must be an absolute HTTP(S) URL without credentials')
     if payload.get('participantsOverview') and not payload.get('participants'):
         errors.append('$.participantsOverview: needs participants to explain')
+    linked = [(f'$.participants[{i}].customerIds', person['customerIds'])
+              for i, person in enumerate(payload.get('participants', [])) if 'customerIds' in person]
+    for path, ids in linked:
+        if len(ids) != len(set(ids)):
+            errors.append(f'{path}: customer ids must be unique')
+    if linked and tutorial_dir is not None:
+        known = customer_names(Path(tutorial_dir).parent)
+        for path, ids in linked:
+            for customer_id in ids:
+                if customer_id not in known:
+                    errors.append(f'{path}: unknown customer persona {customer_id!r} (see customers/customers.json)')
     for path, container in tutorial_media_groups(payload):
         ids = [media['id'] for media in container.get('media', []) if 'id' in media]
         if len(ids) != len(set(ids)):

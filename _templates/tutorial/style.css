@@ -28,6 +28,9 @@ p { margin: 0 0 1rem; }
 .reader-context p:last-child { margin-bottom: 0; }
 .label { color: var(--ink-soft); font-size: .78rem; font-weight: 700; margin: 0 0 .25rem; }
 .labeled { margin-top: .75rem; }
+.personas ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; }
+.personas a { display: inline-block; padding: .2rem .65rem; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; text-decoration: none; }
+.personas a:hover { border-color: currentColor; }
 .reading-layout { display: grid; grid-template-columns: 225px minmax(0, 1fr); gap: 3.5rem; align-items: start; padding-top: 2.75rem; }
 .contents { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; padding: .3rem .5rem .5rem 0; }
 .reading-layout > aside { align-self: stretch; }

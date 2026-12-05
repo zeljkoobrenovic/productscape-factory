@@ -26,6 +26,58 @@
             "name": {
               "type": "string"
             },
+            "customerCount": {
+              "$comment": "Optional rough customer counts for this category, shown on the customers overview card and the persona page: at most one 'served' and one 'market' entry.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "estimate",
+                  "measures"
+                ],
+                "properties": {
+                  "measures": {
+                    "enum": [
+                      "served",
+                      "market"
+                    ],
+                    "$comment": "served = customers the brand itself serves today; market = everyone of this kind in the market it addresses."
+                  },
+                  "estimate": {
+                    "type": "string",
+                    "minLength": 1,
+                    "$comment": "Rough figure as text, e.g. \"~2,500\" or \"10,000–15,000\"."
+                  },
+                  "unit": {
+                    "type": "string",
+                    "$comment": "What is counted, e.g. \"independent record shops\"."
+                  },
+                  "scope": {
+                    "type": "string",
+                    "$comment": "Where/when, e.g. \"continental Europe, 2024\"."
+                  },
+                  "basis": {
+                    "enum": [
+                      "sourced",
+                      "estimate",
+                      "assumption"
+                    ],
+                    "$comment": "sourced = figure on a cited page; estimate = derived from sourced figures; assumption = modeled guess."
+                  },
+                  "note": {
+                    "type": "string"
+                  },
+                  "sourceTitle": {
+                    "type": "string"
+                  },
+                  "sourceUrl": {
+                    "type": "string",
+                    "pattern": "^https?://"
+                  }
+                }
+              }
+            },
             "jobsToBeDone": {
               "type": "array",
               "items": {

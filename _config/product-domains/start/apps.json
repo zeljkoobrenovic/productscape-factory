@@ -9,6 +9,18 @@
       "tab": "Product",
       "apps": [
         {
+          "group": "start here",
+          "apps": [
+            {
+              "name": "Domain Tutorial",
+              "link": "../tutorial/index.html",
+              "icon": "icons/initiative.png",
+              "description": "plain-language introduction to the domain: start here",
+              "source": ""
+            }
+          ]
+        },
+        {
           "group": "business",
           "apps": [
             {
@@ -82,13 +94,6 @@
               "link": "../residuality/index.html",
               "icon": "icons/residuality.png",
               "description": "unexpected business changes, and response they require",
-              "source": ""
-            },
-            {
-              "name": "Domain Tutorial",
-              "link": "../tutorial/index.html",
-              "icon": "icons/initiative.png",
-              "description": "guided walkthrough of this productscape",
               "source": ""
             },
             {

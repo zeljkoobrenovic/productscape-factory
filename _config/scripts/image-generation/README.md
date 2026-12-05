@@ -21,7 +21,7 @@ Sources live in `_config/product-domains/<group>/<domain-id>/`. All image script
 - supports `--lightweight` JTBD and journey runs that create only job/journey overviews, without creating step/stage targets or media references
 - generates one rich, square customer-role portrait per customer in the same colored cartoon style as the customer-relations overview, saves it in `customers/icons/`, and updates the existing `icon` field
 - generates one Gemini Nano Banana illustration for every residuality stressor, writes it into `residuality/media/`, and patches the stressor's `media` entry
-- illustrates tutorial concepts, participant maps, and walkthrough overviews; saves images and prompts in `tutorial/media/` and updates their `media` entries in `tutorial/tutorial.json`
+- illustrates tutorial concepts, the introduction, participant maps, and walkthrough overviews; saves images and prompts in `tutorial/media/` and updates their `media` entries in `tutorial/tutorial.json`
 - illustrates each Value & Growth offering; saves images and prompts in `business/media/` and links one `image` per segment in `business/value-growth.json`
 - draws one high-level overview of each domain (its products and building blocks inside, its customers, external systems, and competitors outside) and saves it with its prompt and alt text in `start/media/`
 - draws one deployment map per domain (products, shared bricks, channel-group lanes with their channels; no product-specific links) and saves it with its prompt and alt text in `product-deployments/media/`
@@ -121,14 +121,15 @@ reason it matters. An optional `illustrationPrompt` specifies the teaching scene
 and exact short labels; shared guidance supplies a consistent adult educational
 style. `--concept` selects an exact term or a key printed by `--dry-run`.
 
-Participant maps and walkthrough overviews are optional. Configure a map in
+Introduction pictures, participant maps and walkthrough overviews are optional.
+Configure an introduction picture directly in `introduction`, a map in
 `participantsOverview` and a walkthrough image directly in `walkthrough`, using
 the same `illustrationPrompt` and `media` fields as concepts. Default runs include
 concepts and overviews already configured with a prompt or media. An ordinary
 tutorial does not automatically gain overview images just because it has people
 and steps. `--concept` always limits work to that concept.
 
-Use `--section participants` or `--section walkthrough` to generate one overview,
+Use `--section introduction`, `--section participants` or `--section walkthrough` to generate one overview,
 including from prose without a custom prompt. `--section concepts` limits work to
 concepts; `--section all` is the default. For example:
 
@@ -138,9 +139,9 @@ python3 _config/scripts/image-generation/generate_tutorial_images_gemini_nanoban
   --section walkthrough --image-size 2K
 ```
 
-Overview prompts draw from the authored roles or complete walkthrough, including
+Overview prompts draw from the authored introduction, roles or complete walkthrough, including
 its complications and outcome. Their stable filenames and generated media IDs
-are `participants-overview` and `walkthrough-overview`. A participant map's
+are `introduction-overview`, `participants-overview` and `walkthrough-overview`. A participant map's
 container is added only after an image exists. Existing section prose and other
 images are preserved, including when a run is limited or interrupted.
 

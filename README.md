@@ -89,6 +89,12 @@ the evidence explorer and optional project start packages. Output goes under
 `docs/<group>/<domain-id>/`, with a catalog at `docs/index.html`. When the project
 has an `overview` start package, `docs/index.html` redirects to
 `start-packages/overview/index.html` and the catalog moves to `docs/overview.html`.
+Start package logos are shown in grayscale; set `"grayscaleLogos": false` in the
+package's `apps.json` `config` to show them in colour. An app may set `"country"`
+to an ISO 3166-1 alpha-2 code (`"nl"`), an object `{"code": "nl", "label": "Headquarters,
+Haarlem"}` whose label explains the location in the flag's tooltip, or a list of either;
+its card then shows the flags, loaded from `config.flagsBaseUrl` (default
+`https://zeljkoobrenovic.github.io/sokrates-media/flags/1x1/`).
 
 Builds replace the selected generated folders. Keep authored changes in source
 JSON and templates. Missing required files or invalid JSON stop a build before

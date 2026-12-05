@@ -80,6 +80,7 @@ def customers_section(domain_id):
             'icon': '../customers/icons/logo.png', 'groups': group_items(entries), 'views': [
                 view('Jobs & Journeys', '../customers/index.html#visual-overview', '../customers/icons/customer.png'),
                 view('Customer Network', '../customers/index.html#relations', '../customers/icons/care.png'),
+                view('KPI Tree', '../customers/index.html#kpi-tree', '../customers/icons/kpi.png'),
             ]}
 
 
@@ -209,14 +210,15 @@ def sidebar_sections(domain_id):
         ('Business', [customers_section(domain_id), competition_section(domain_id), value_growth_section(domain_id), insights_section(domain_id)]),
         ('Product Architecture', [*bricks_sections(domain_id), *products_sections(domain_id)]),
     ]
-    sections = [dict(section, category=category) for category, members in categories
-                for section in members if section and (section['groups'] or section.get('single'))]
+    # The tutorial comes first: it introduces the domain before the detailed models.
+    sections = [{'id': 'tutorial', 'title': 'Domain Tutorial', 'link': '../tutorial/index.html',
+                 'icon': 'icons/initiative.png', 'groups': [], 'category': 'Start Here'}]
+    sections += [dict(section, category=category) for category, members in categories
+                 for section in members if section and (section['groups'] or section.get('single'))]
     # Single pages listed directly under "More", without a collapsible list.
     sections += [
         {'id': 'residuality', 'title': 'Stress Test', 'link': '../residuality/index.html',
          'icon': 'icons/residuality.png', 'groups': [], 'category': 'More'},
-        {'id': 'tutorial', 'title': 'Domain Tutorial', 'link': '../tutorial/index.html',
-         'icon': 'icons/initiative.png', 'groups': [], 'category': 'More'},
         {'id': 'external-links', 'title': 'External Links', 'link': '../customers/index.html#links',
          'icon': '../customers/icons/link.png', 'groups': [], 'category': 'More'},
     ]

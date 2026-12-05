@@ -159,7 +159,8 @@
         }
 
         .customer-card {
-            display: inline-block;
+            display: inline-flex;
+            gap: 14px;
             vertical-align: top;
             border: 1px solid #d1d5db;
             border-radius: 8px;
@@ -167,26 +168,61 @@
             padding: 12px;
             background-color: white;
             box-shadow: rgba(0, 0, 0, 0.05) 0 1px 3px;
-            width: 216px;
+            width: 500px;
+            min-height: 160px;
+            box-sizing: border-box;
             text-align: left;
         }
 
         .customer-card-photo {
-            display: block;
-            width: 192px;
-            height: 192px;
+            flex: 0 0 140px;
+            width: 180px;
+            height: 180px;
             object-fit: contain;
-            margin: 4px auto 10px;
+        }
+
+        .customer-card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
         }
 
         .customer-card-name {
-            font-size: 16px;
+            font-size: 20px;
             line-height: 1.3;
             font-weight: bold;
             color: #1d4ed8;
-            text-align: center;
-            margin-bottom: 10px;
-            min-height: 2.6em;
+        }
+
+        .customer-card-count {
+            align-self: flex-start;
+            font-size: 12px;
+            color: #1d4ed8;
+            background-color: #eff6ff;
+            border-radius: 999px;
+            padding: 2px 8px;
+        }
+
+        .customer-card-count.served {
+            color: #047857;
+            background-color: #ecfdf5;
+        }
+
+        .customer-card-description {
+            font-size: 13px;
+            line-height: 1.4;
+            color: #4b5563;
+            display: -webkit-box;
+            -webkit-line-clamp: 6;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .customer-card .kpi-badge {
+            margin: auto 0 0;
+            border-radius: 8px;
+            text-align: left;
         }
 
         .visual-overview-wrap {
@@ -416,6 +452,12 @@
             .customer-card {
                 width: 100%;
             }
+
+            .customer-card-photo {
+                flex-basis: 96px;
+                width: 96px;
+                height: 96px;
+            }
         }
     </style>
     <link rel="stylesheet" target="_blank" href="https://fonts.googleapis.com/css?family=Ubuntu">
@@ -453,6 +495,7 @@
     <a href="../product-deployments/index.html">Products</a>
     <a href="../competition/index.html">Competition</a>
     <a href="../customers/index.html#insights">Insights</a>
+    <a href="../customers/index.html#kpi-tree">KPI Tree</a>
     <a href="../residuality/index.html">Stress Test</a>
     <a href="../tutorial/index.html">Domain Tutorial</a>
 </nav>
@@ -473,6 +516,7 @@
     <button class="tablinks active" id="tab_customers" data-tab-subtitle="Every customer segment in this domain, grouped, with what each one cares about. Search by name, group, or need, and open a customer for their full profile." onclick="openTab('customers')">Customers</button>
     <button class="tablinks" id="tab_visual-overview" data-tab-subtitle="One row per customer with the jobs they need done and the journeys they go through, side by side, so segments can be compared at a glance." data-tab-title="Jobs &amp; Journeys" onclick="openTab('visual-overview')">Jobs &amp; Journeys</button>
     <button class="tablinks" id="tab_relations" data-tab-subtitle="How customers relate to each other, drawn as a network. Toggle relation types to focus on one kind of connection." data-tab-title="Customer Network" onclick="openTab('relations')">Customer Network</button>
+    <button class="tablinks" id="tab_kpi-tree" data-tab-subtitle="Every customer's KPI pyramid in one tree, grouped by customer group: the outcome each customer is measured on and the metrics that drive it. Switch between customer and business outcomes, and open a branch to see its drivers." data-tab-title="KPI Tree" onclick="openTab('kpi-tree')">KPI Tree</button>
     <button class="tablinks" id="tab_insights" data-tab-subtitle="Findings shared across customers, each with its evidence and the customers it was drawn from." data-tab-title="Insights" onclick="openTab('insights')">Insights</button>
     <button class="tablinks" id="tab_links" data-tab-subtitle="Outside sources about this domain&#39;s customers, grouped by topic, with why each one is relevant." data-tab-title="External Links" onclick="openTab('links')">External Links</button>
 </div>
@@ -488,6 +532,7 @@
     </div>
     <div id="tab_content_visual-overview" class="tabcontent"></div>
     <div id="tab_content_relations" class="tabcontent"></div>
+    <div id="tab_content_kpi-tree" class="tabcontent"></div>
     <div id="tab_content_insights" class="tabcontent"></div>
     <div id="tab_content_links" class="tabcontent"></div>
 </div>
@@ -522,6 +567,32 @@
     .relation-type-chip { display: inline-block; font-size: 86%; padding: 2px 10px; border-radius: 999px; color: #fff; white-space: nowrap; }
     .relation-streams { font-size: 90%; color: #6b7280; }
     .relations-empty-row { color: #9ca3af; font-style: italic; }
+
+    .kpi-tree { padding: 12px; max-width: 1100px; }
+    .kpi-tree-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .kpi-tree-toolbar button { font-family: inherit; font-size: 13px; padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 999px; background: #f8fafc; color: #4b5563; cursor: pointer; }
+    .kpi-tree-toolbar button.active { background: #202124; border-color: #202124; color: white; }
+    .kpi-tree-toolbar .spacer { flex: 1; }
+    .kpi-tree-summary-line { font-size: 13px; color: #6b7280; margin-bottom: 10px; }
+    .kpi-tree ul { list-style: none; margin: 0; padding-left: 22px; border-left: 1px solid #e5e7eb; }
+    .kpi-tree > ul { padding-left: 0; border-left: none; }
+    .kpi-tree li { margin: 2px 0; }
+    .kpi-tree details > summary { list-style: none; cursor: pointer; }
+    .kpi-tree details > summary::-webkit-details-marker { display: none; }
+    .kpi-tree details > summary::before { content: '▸'; display: inline-block; width: 14px; color: #9ca3af; transition: transform 0.15s; }
+    .kpi-tree details[open] > summary::before { transform: rotate(90deg); }
+    .kpi-tree .leaf::before { content: '•'; display: inline-block; width: 14px; color: #d1d5db; }
+    .kpi-node { display: inline-flex; gap: 10px; align-items: baseline; padding: 3px 8px; border-radius: 6px; }
+    .kpi-node:hover { background: #f3f4f6; }
+    .kpi-node-name { color: #202124; }
+    .kpi-node-value { font-size: 12px; color: #1d4ed8; background: #eff6ff; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+    .kpi-tree-root > summary .kpi-node-name { font-weight: bold; font-size: 17px; }
+    .kpi-tree-group > summary .kpi-node-name { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7280; }
+    .kpi-tree-persona > summary .kpi-node-name { font-weight: bold; color: #1d4ed8; }
+    .kpi-tree-persona > summary img { width: 26px; height: 26px; object-fit: cover; border-radius: 50%; vertical-align: middle; }
+    .kpi-tree-persona > summary a { font-size: 12px; color: #6b7280; }
+    .kpi-tree-persona > summary a:hover { color: #1d4ed8; }
+    .kpi-tree-top > summary .kpi-node-name { font-weight: 600; }
 </style>
 
 <script>
@@ -541,6 +612,84 @@
         document.getElementById('tab_links').textContent = 'External Links (' + linkCount + ')';
     }
 
+    // Aggregated KPI tree: domain -> customer group -> persona -> KPI pyramid (top, branches, children).
+    let kpiTreeKind = 'customerOutcomes';
+
+    function kpiNodeLine(kpi, extraClass) {
+        const value = kpi.currentValue !== undefined && kpi.currentValue !== null && kpi.currentValue !== ''
+            ? '<span class="kpi-node-value">' + escapeHtml(kpi.currentValue) + (kpi.unit ? ' ' + escapeHtml(kpi.unit) : '') + '</span>' : '';
+        return '<span class="kpi-node' + (extraClass ? ' ' + extraClass : '') + '" title="' + escapeHtml(kpi.description || '') + '">' +
+            '<span class="kpi-node-name">' + escapeHtml(kpi.name || kpi.id || '') + '</span>' + value + '</span>';
+    }
+
+    function kpiSubtree(kpi, depth) {
+        const children = (kpi.children || []).filter(Boolean);
+        if (!children.length) {
+            return '<li><span class="leaf"></span>' + kpiNodeLine(kpi) + '</li>';
+        }
+        return '<li><details' + (depth < 1 ? ' open' : '') + '><summary>' + kpiNodeLine(kpi) + '</summary><ul>' +
+            children.map(child => kpiSubtree(child, depth + 1)).join('') + '</ul></details></li>';
+    }
+
+    function renderKpiTree() {
+        const container = document.getElementById('tab_content_kpi-tree');
+        let personas = 0;
+        let metrics = 0;
+        const countNodes = node => { metrics++; (node.children || []).forEach(countNodes); };
+        let groupsHtml = '';
+        customers.forEach(group => {
+            let personasHtml = '';
+            (group.customers || []).forEach(customer => {
+                const pyramid = ((customer.kpiPyramids || {})[kpiTreeKind]) || null;
+                if (!pyramid || !pyramid.top) return;
+                personas++;
+                countNodes(pyramid.top);
+                (pyramid.branches || []).forEach(countNodes);
+                const top = Object.assign({}, pyramid.top, {children: (pyramid.top.children || []).concat(pyramid.branches || [])});
+                personasHtml += '<li><details class="kpi-tree-persona" open><summary><span class="kpi-node">' +
+                    '<img src="icons/' + escapeHtml(customer.icon || '') + '" alt="" onerror="this.onerror=null;this.src=\'icons/customer.png\'">' +
+                    '<span class="kpi-node-name">' + escapeHtml(customer.name) + '</span>' +
+                    '<a href="landing_pages/' + escapeHtml(customer.id) + '.html#KPITab" target="_blank" onclick="event.stopPropagation()">open KPIs ↗</a>' +
+                    '</span></summary><ul>' +
+                    (top.children.length
+                        ? '<li><details class="kpi-tree-top"><summary>' + kpiNodeLine(top) + '</summary><ul>' + top.children.map(child => kpiSubtree(child, 1)).join('') + '</ul></details></li>'
+                        : '<li><span class="leaf"></span>' + kpiNodeLine(top) + '</li>') +
+                    '</ul></details></li>';
+            });
+            if (personasHtml) {
+                groupsHtml += '<li><details class="kpi-tree-group" open><summary><span class="kpi-node"><span class="kpi-node-name">' +
+                    escapeHtml(group.group) + '</span></span></summary><ul>' + personasHtml + '</ul></details></li>';
+            }
+        });
+
+        let html = '<div class="kpi-tree">';
+        html += '<div class="kpi-tree-toolbar">';
+        [['customerOutcomes', 'Customer outcomes'], ['businessOutcomes', 'Business outcomes']].forEach(([kind, label]) => {
+            html += '<button class="' + (kind === kpiTreeKind ? 'active' : '') + '" onclick="kpiTreeKind=\'' + kind + '\'; renderKpiTree()">' + label + '</button>';
+        });
+        html += '<span class="spacer"></span>';
+        html += '<button onclick="setKpiTreeOpen(true)">Expand all</button><button onclick="setKpiTreeOpen(false)">Collapse to customers</button>';
+        html += '</div>';
+        if (!personas) {
+            html += '<div style="padding:16px;color:#6b7280">No KPI pyramids defined for this domain yet.</div></div>';
+            container.innerHTML = html;
+            return;
+        }
+        html += '<div class="kpi-tree-summary-line">' + personas + ' customers · ' + metrics + ' metrics. Hover a metric for its description; values are as recorded in each customer profile.</div>';
+        html += '<ul><li><details class="kpi-tree-root" open><summary><span class="kpi-node"><span class="kpi-node-name">' +
+            escapeHtml(kpiTreeKind === 'businessOutcomes' ? 'Business outcomes across customers' : 'Customer outcomes across customers') +
+            '</span></span></summary><ul>' + groupsHtml + '</ul></details></li></ul>';
+        html += '</div>';
+        container.innerHTML = html;
+    }
+
+    function setKpiTreeOpen(open) {
+        document.querySelectorAll('#tab_content_kpi-tree details').forEach(details => {
+            const structural = details.matches('.kpi-tree-root, .kpi-tree-group, .kpi-tree-persona');
+            details.open = open || structural;
+        });
+    }
+
     function topCustomerKpi(customer) {
         return (((customer || {}).kpiPyramids || {}).customerOutcomes || {}).top || null;
     }
@@ -550,6 +699,24 @@
             return '';
         }
         return String(kpi.currentValue) + (kpi.unit ? ' (' + String(kpi.unit) + ')' : '');
+    }
+
+    // Optional rough counts: [{measures: market|served, estimate, unit, scope, basis, note, sourceTitle, sourceUrl}].
+    function customerCounts(customer) {
+        const counts = (customer || {}).customerCount;
+        return (Array.isArray(counts) ? counts : [])
+            .filter(count => count && count.estimate)
+            .sort((x, y) => (x.measures === 'market' ? 0 : 1) - (y.measures === 'market' ? 0 : 1));
+    }
+
+    function customerCountText(count) {
+        return (count.measures === 'served' ? 'Serves ' : 'Market ') + String(count.estimate) + ' ' + String(count.unit || 'customers');
+    }
+
+    function customerCountTooltip(count) {
+        const what = count.measures === 'served' ? 'Customers served today' : 'Market size (all customers of this kind)';
+        const basis = {sourced: 'Sourced figure', estimate: 'Estimate derived from sourced figures', assumption: 'Modeled assumption'}[count.basis] || 'Rough estimate';
+        return [what, count.scope, basis + (count.sourceTitle ? ': ' + count.sourceTitle : ''), count.note].filter(Boolean).join('\n');
     }
 
     function escapeHtml(value) {
@@ -650,14 +817,21 @@
                 html += '<a target="_blank" href="landing_pages/' + escapeHtml(customer.id) + '.html">';
                 html += '<div class="customer-card">';
                 html += '<img class="customer-card-photo" src="icons/' + escapeHtml(customer.icon) + '" onerror="this.onerror=null;this.src=\'icons/customer.png\'">';
+                html += '<div class="customer-card-body">';
                 html += '<div class="customer-card-name">' + escapeHtml(customer.name) + '</div>';
+                customerCounts(customer).forEach(count => {
+                    html += '<div class="customer-card-count ' + (count.measures === 'served' ? 'served' : 'market') + '" title="' + escapeHtml(customerCountTooltip(count)) + '">' + escapeHtml(customerCountText(count)) + '</div>';
+                });
+                if (customer.description) {
+                    html += '<div class="customer-card-description" title="' + escapeHtml(customer.description) + '">' + escapeHtml(customer.description) + '</div>';
+                }
                 const topKpi = topCustomerKpi(customer);
                 if (topKpi && topKpi.name) {
                     html += '<div class="kpi-badge">';
                     html += '<div>KPI: ' + escapeHtml(topKpi.name) + '</div>';
                     html += '</div>';
                 }
-                html += '</div></a>';
+                html += '</div></div></a>';
             });
             html += '</div>';
         });
@@ -984,6 +1158,7 @@
     update();
     renderVisualOverview();
     renderRelations();
+    renderKpiTree();
     renderInsights();
     renderLinks();
     updateTabLabels();

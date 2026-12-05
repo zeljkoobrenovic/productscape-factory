@@ -104,6 +104,30 @@ class Tutorial(unittest.TestCase):
         self.assertEqual(page.stylesheets, home.stylesheets)  # Load the same navigation font.
         self.assertNotIn('${', self.page.read_text(encoding='utf-8'))
 
+    def test_participants_link_to_known_customer_personas(self):
+        (self.domain / 'customers/customers.json').write_text(json.dumps([{'group': 'Members', 'customers': [
+            {'id': 'diyh', 'name': 'Weekend DIY Householder'}]}]), encoding='utf-8')
+        self.example['participants'][0]['customerIds'] = ['diyh']
+        self.write_example()
+        self.assertEqual(validate_tutorial(self.example, 'tool-lending', self.source.parent), [])
+        self.command(GENERATOR, '--domain-dir', self.domain)
+        page = ReadingPage(self.page.read_text(encoding='utf-8'))
+        self.assertIn('../customers/landing_pages/diyh.html', page.links)
+        self.assertIn('Weekend DIY Householder', page.text)
+        anchor = 'participant-' + self.example['participants'][0]['name'].lower().replace(' ', '-')
+        self.assertIn(anchor, page.ids)
+        # The persona page links back to the participant in the tutorial.
+        self.command(GENERATOR.parent / 'generate-customers-docs.py', '--domain-dir', self.domain)
+        persona = (self.page.parent.parent / 'customers/landing_pages/diyh.html').read_text(encoding='utf-8')
+        self.assertIn('"anchor": "' + anchor + '"', persona)
+        self.assertNotIn('${tutorial_participants}', persona)
+        self.example['participants'][1]['customerIds'] = ['nope', 'nope']
+        errors = validate_tutorial(self.example, 'tool-lending', self.source.parent)
+        self.assertTrue(any('unique' in error for error in errors))
+        self.assertTrue(any("unknown customer persona 'nope'" in error for error in errors))
+        self.assertEqual(validate_tutorial(self.example, 'tool-lending'), [
+            error for error in errors if 'unknown' not in error])  # Shape-only checks need no domain files.
+
     def test_drafts_and_older_domains_without_tutorials_build_without_invented_content(self):
         for missing in (False, True):
             with self.subTest(missing=missing):

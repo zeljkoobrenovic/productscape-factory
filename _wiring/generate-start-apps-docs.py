@@ -92,6 +92,8 @@ def package_config(apps, package_name):
         'domain_name': name,
         'domain_description': description,
         'package_title': config.get('packageTitle') or config.get('package_title') or name or package_title(package_name),
+        # Logos are shown in grayscale unless the package sets "grayscaleLogos": false.
+        'grayscale_logos': config.get('grayscaleLogos', True) is not False,
     }
 
 
@@ -138,6 +140,7 @@ def render_package(package_folder, template):
             .replace('${date}', DATE_STRING)
             .replace('${apps}', json.dumps(rendered_apps))
             .replace('${domain_nav_links}', '')
+            .replace('${icon_filter}', 'filter: grayscale(100%);' if config['grayscale_logos'] else 'filter: none;')
             .replace('${domain_name}', config['domain_name'])
             .replace('${domain_description}', config['domain_description'])
         )

@@ -16,8 +16,8 @@ Ready tutorials require the core fields below and nonempty core collections.
 | `audience` | String describing the reader and any assumed knowledge. |
 | `scope` | String explaining boundaries and relevant local context. |
 | `learningGoals` | Strings stating what the reader will be able to explain or do. |
-| `introduction` | `whatItIs`, `whyItMatters`, `familiarComparison`, `whereComparisonBreaks`: all strings. Begin with the everyday need. |
-| `participants` | Objects with `name`, `role`, `caresAbout`. Explain differing interests. |
+| `introduction` | `whatItIs`, `whyItMatters`, `familiarComparison`, `whereComparisonBreaks`: all strings. Begin with the everyday need. Optional `title` names the section after that need, e.g. "Why record shops need a distributor" (default: "What this domain does and why it matters"). Optional `illustrationPrompt` and `media` for an opening picture of that need. |
+| `participants` | Objects with `name`, `role`, `caresAbout`; optional `customerIds`. Explain differing interests. `customerIds` lists the customer persona ids in `customers/customers.json` that model this participant; the page links to those personas. Leave it out for participants with no persona (staff, carriers, regulators). |
 | `participantsOverview` | Optional object with `illustrationPrompt` and/or `media` for a map of the participants and their relationships. Requires participants. |
 | `concepts` | Objects with `term`, `meaning`, `example`, `whyItMatters`; optional `illustrationPrompt` and `media`. Definitions must work without other unexplained terms. |
 | `history` | Objects with `period`, `change`, `whyItMatters`; optional `sourceUrl`. Broad periods are valid; list in time order. |
@@ -93,6 +93,10 @@ After the concepts, consider a participant map or a walkthrough overview when it
 connects ideas the individual concept illustrations cannot. Use the same image
 objects and path rules above:
 
+- `introduction.illustrationPrompt` and `introduction.media` describe an opening
+  picture placed after the two introductory paragraphs and before the comparison.
+  Show the everyday need from the point of view of the people who feel it, and the
+  part the domain plays in meeting it.
 - `participantsOverview.illustrationPrompt` and `participantsOverview.media`
   describe a map placed before the participant descriptions. Distinguish who
   provides resources, decides, does the work, and experiences the consequences.
@@ -103,11 +107,11 @@ objects and path rules above:
   Separate alternative cases instead of blending them into one sequence.
 
 Default image runs include concepts and overviews configured with a prompt or
-media. Use the direct image script with `--section participants` or
+media. Use the direct image script with `--section introduction`, `--section participants` or
 `--section walkthrough` to generate an overview from the existing prose even
 without a custom prompt. `--section concepts` and `--concept` keep generation
 limited to concepts. The source files and generated media IDs for overviews are
-`participants-overview` and `walkthrough-overview`; captions and alt text stay
+`introduction-overview`, `participants-overview` and `walkthrough-overview`; captions and alt text stay
 editable. All illustrations open in a new tab.
 
 Choose a few useful overviews rather than illustrating every paragraph. A broad
