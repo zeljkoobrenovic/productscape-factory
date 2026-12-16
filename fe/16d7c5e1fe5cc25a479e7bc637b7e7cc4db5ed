@@ -1,0 +1,41 @@
+skills/_references/workspace.md
+  s_a83b300ab92fe3::t_9443d6ef49b9d1 24-28
+skills/product-domain/SKILL.md
+  s_a83b300ab92fe3::t_9443d6ef49b9d1 3,36,46-48
+  s_a83b300ab92fe3::t_82aaaabd24ac02 49
+project-template/AGENTS.md
+  s_a83b300ab92fe3::t_9443d6ef49b9d1 37-40
+skills/new-product-domain/SKILL.md
+  s_a83b300ab92fe3::t_9443d6ef49b9d1 53-60
+skills/edit-customers/SKILL.md
+  s_a83b300ab92fe3::t_9443d6ef49b9d1 23-27
+_config/scripts/image-generation/README.md
+  s_a83b300ab92fe3::t_9443d6ef49b9d1 5-11
+skills/_references/illustrations.md
+  s_a83b300ab92fe3::t_37b8c7da443586 52-66
+  s_a83b300ab92fe3::t_9443d6ef49b9d1 1-51,67-79
+_templates/product-bricks/brick_landing_page.html
+  s_a83b300ab92fe3::t_c9990c876a130b 691-697,933
+_templates/product-deployments/landing_page.html
+  s_a83b300ab92fe3::t_c9990c876a130b 46-52,970
+skills/create-domain-tutorial/SKILL.md
+  s_a83b300ab92fe3::t_9443d6ef49b9d1 135-137
+AGENTS.md
+  s_a83b300ab92fe3::t_9443d6ef49b9d1 36-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fe16d7c5e1fe5cc25a479e7bc637b7e7cc4db5ed",
+  "prompts": {},
+  "sessions": {
+    "s_a83b300ab92fe3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25ab3-be1b-7dc1-ba63-dfde0a129cab",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Zeljko Obrenovic <zeljkoobrenovic@yahoo.com>"
+    }
+  }
+}
