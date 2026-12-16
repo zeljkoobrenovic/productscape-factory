@@ -2,6 +2,13 @@
 
 This folder contains source-first scripts that scan product-domain models, generate supporting imagery, save files beside the relevant source JSON, and update media references when needed.
 
+Use these Gemini API scripts for Productscape illustration requests. The OpenAI
+JTBD alternative and generic image-generation tools are opt-in only when the user
+explicitly selects a different provider. The shared authoring guidance is in
+`skills/_references/illustrations.md`. If environment keys are unset, check the
+selected data project's `.env`; load the needed key into the script process
+without printing it. These scripts do not load `.env` automatically.
+
 Sources live in `_config/product-domains/<group>/<domain-id>/`. All image scripts discover groups through `_wiring/domain_paths.py`; group names can change without script edits. Python scripts take the bare domain ID with `--domain`, for example `--domain ride-sharing-marketplace`. The `run.sh` wrapper takes a path to the domain folder and selects its data project automatically. Domain IDs must be unique across groups. The shared root-level `start/` folder is excluded from discovery.
 
 ## What It Does

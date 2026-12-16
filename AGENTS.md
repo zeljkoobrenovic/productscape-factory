@@ -33,3 +33,9 @@ create, validate, or build a domain. Source-first edits belong in `_config/` or
 For toolkit changes run `python3 -m unittest discover -s tests -v` and the relevant
 existing generator/image tests. Run `python3 skills/scripts/validate-skills.py`
 after editing the skill bundle. Keep installed skill copies out of version control.
+
+For requested Productscape illustrations, use the Gemini API scripts in
+`_config/scripts/image-generation/`; follow `skills/_references/illustrations.md`.
+Use another image provider only when the user explicitly chooses it. Check the
+data project's `.env` before reporting missing Gemini credentials, and honor
+lightweight mode and the user's image exclusions.

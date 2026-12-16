@@ -688,6 +688,13 @@
                 grid-template-columns: 1fr;
             }
         }
+        @media (max-width: 600px) {
+            #Header table, #Header tbody, #Header tr, #Header td { display: block; width: 100%; }
+            #Header td > div { margin-left: 0 !important; overflow-wrap: anywhere; }
+            #Header td + td { padding-top: 12px; }
+            #Header .detail-header-title { font-size: 32px !important; }
+            #Header td:first-child img { width: 72px !important; }
+        }
     </style>
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Ubuntu">
@@ -923,7 +930,7 @@
         }
         html += ' / <span style="color: blue; font-weight: bold;">' + brick.id.toUpperCase() + '</span>';
         html += '</div>';
-        html += '<div style="font-size: 50px; margin-left: 20px">';
+        html += '<div class="detail-header-title" style="font-size: 50px; margin-left: 20px">';
         html += brick.name;
         html += '</div>';
         html += '<div style="font-size: 16px; margin-left: 20px; color: grey; margin-top: 3px">';

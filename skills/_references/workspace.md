@@ -21,3 +21,8 @@ contains empty collections, not a mature model. Existing data in a separate
 productscape-examples checkout can inform depth and structure, but is optional.
 Never assume a named reference domain is present in a fresh toolkit clone.
 Choose domain-appropriate depth; do not invent facts to meet example counts.
+
+When illustrations are requested, follow [Productscape illustrations](illustrations.md).
+Use the repository's Gemini API scripts; another provider requires an explicit
+user choice. Check the selected project's `.env` as well as environment variables
+before reporting a missing Gemini credential.

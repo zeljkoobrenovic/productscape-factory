@@ -132,7 +132,9 @@ Inspect the generated page at a narrow and wide width when browser tools are
 available. Check the reading order, contents links, history, complete walkthrough,
 and answer disclosures. If illustrations are requested, begin with the concepts:
 choose scenes that clarify an actual distinction, write optional `illustrationPrompt`
-directions, and use `images my-domain --kind tutorial`. Follow the
+directions, and use the Gemini script through `images my-domain --kind tutorial`.
+Follow the [Productscape illustration workflow](../_references/illustrations.md)
+for provider selection and credentials, and the
 [illustration contract](references/tutorial-format.md#optional-concept-illustrations)
 to review visual accuracy, write useful alt text and captions, and verify that
 images open in a new tab. Keep the prose understandable without images.

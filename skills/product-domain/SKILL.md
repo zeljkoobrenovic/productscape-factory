@@ -1,6 +1,6 @@
 ---
 name: product-domain
-description: "Router and index for creating and maintaining Productscape domain data (customers, strategy, jobs-to-be-done, product vision, insights, competition, product bricks, streams, data assets, product deployments). Use when the user wants to work on a product domain but the specific artifact isn't named, when they ask what's possible, or to understand the model, ID conventions, and the validate/regenerate loop before editing _config/product-domains/**."
+description: "Router and index for creating and maintaining Productscape domain data and illustrations. Use for domain work without a named artifact, Productscape illustration requests, or the model, ID conventions and validate/regenerate loop. Routes illustrations to the repository's Gemini API scripts."
 ---
 
 Read [workspace paths](../_references/workspace.md) when using this skill in a separate data repository.
@@ -33,6 +33,7 @@ site under `docs/`. No framework, no build system. Edit JSON in `_config/**`; tr
 | Add/edit data assets, stores, classification, governance | `edit-data-assets` |
 | Add/edit the competitive landscape | `edit-competition` |
 | Model value/pricing metrics, selling, growth strategy, TAM/SAM/SOM and economics | `edit-value-growth` |
+| Add domain illustrations, portraits, job/journey overviews or other Productscape imagery | [Productscape illustrations](../_references/illustrations.md), using the Gemini API scripts |
 | Check integrity & realism / find gaps & imbalance | `audit-domain-balance` |
 | Validate JSON + references and regenerate docs | `validate-domain` |
 
@@ -41,6 +42,10 @@ site under `docs/`. No framework, no build system. Edit JSON in `_config/**`; tr
 > run `validate-domain` before regenerating.
 
 ## The loop (always)
+
+For requested illustrations, read the [illustration workflow](../_references/illustrations.md)
+before choosing an image tool. Use the repository's Gemini scripts unless the
+user explicitly selects another provider.
 
 1. Identify the domain and read the relevant existing JSON before changing it.
 2. Make the smallest correct edit; update **every** cross-referencing file (see the

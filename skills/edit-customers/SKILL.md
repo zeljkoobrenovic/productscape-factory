@@ -20,6 +20,11 @@ Target files (per domain):
 **Read the existing files and the customer schema before editing.** Optionally
 compare `ride-sharing-marketplace` in productscape-examples for modeling depth.
 
+For portraits, job/journey images or relationship maps, follow
+[Productscape illustrations](../_references/illustrations.md) and use the Gemini
+API scripts. Apply `--lightweight` to jobs and journeys when only level-1 overviews
+are requested; preserve exclusions such as KPI and product-brick icons.
+
 ## Method (what good looks like)
 
 ### Segmentation

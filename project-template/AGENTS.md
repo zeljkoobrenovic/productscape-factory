@@ -34,6 +34,9 @@ Validate references after edits. Regenerate only the selected domain when needed
 Templates use HTML, CSS, and vanilla JavaScript; preserve the no-framework approach.
 Generated pages must work as static assets.
 
-Image generation is optional and separate from builds. Run
+Image generation is optional and separate from builds. When requested, use the
+toolkit's Gemini API scripts and `skills/_references/illustrations.md`; use another
+provider only if the user explicitly chooses it. Check this project's `.env` as
+well as environment variables before reporting missing Gemini credentials. Run
 `python3 productscapes.py images my-domain --dry-run --lightweight`
 to inspect scope before using the provider APIs when scope or cost is uncertain.

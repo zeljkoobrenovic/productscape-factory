@@ -43,6 +43,13 @@
             .ch-row { grid-template-columns: 1fr; }
             .ch-bricks { border-left: 0; padding-left: 0; border-top: 1px solid #f3f4f6; padding-top: 12px; }
         }
+        @media (max-width: 600px) {
+            #Header table, #Header tbody, #Header tr, #Header td { display: block; width: 100%; }
+            #Header td > div { margin-left: 0 !important; overflow-wrap: anywhere; }
+            #Header td + td { padding-top: 12px; }
+            #Header .detail-header-title { font-size: 32px !important; }
+            #Header td:first-child img { width: 72px !important; }
+        }
 
 
         /* Overview */
@@ -960,7 +967,7 @@ ${tabs_script}
         html += '</td>';
         html += '<td style="vertical-align: top">';
         html += '<div class="page-type-badge" style="margin-left: 20px; margin-top: 8px;">Product</div>';
-        html += '<div style="font-size: 50px; margin-left: 20px">';
+        html += '<div class="detail-header-title" style="font-size: 50px; margin-left: 20px">';
         html += product.name;
         html += '</div>';
         html += '<div style="margin-left: 20px; font-size: 90%; color: grey; vertical-align: top">';

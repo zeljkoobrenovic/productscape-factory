@@ -50,6 +50,14 @@ later authoring changes an ID or relationship. The current deployment schema map
 bricks to products through `deployedBricks[].usedInProducts`; follow the contracts
 instead of adding parallel fields from older examples.
 
+## Requested illustrations
+
+When the user asks for illustrations, follow [Productscape illustrations](../_references/illustrations.md)
+and use the repository's Gemini API scripts. Honor lightweight mode and explicit
+exclusions; job/journey level 1 means overview images only. Generate a requested
+domain illustration with `images my-domain --kind overview`. Check the project's
+`.env` before treating an unset environment key as a missing credential.
+
 ## Check and build
 
 ```sh
