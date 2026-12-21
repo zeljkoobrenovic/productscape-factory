@@ -1,0 +1,19 @@
+_templates/start/index.html
+  s_27f68ae2964432::t_f17016e2477296 907-908,936-944,1069
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a47b918f521c149690e188fe06e5a3eb3696c856",
+  "prompts": {},
+  "sessions": {
+    "s_27f68ae2964432": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f2e474cc-5295-48c4-bf9d-2b3788009081",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Zeljko Obrenovic <zeljkoobrenovic@yahoo.com>"
+    }
+  }
+}
