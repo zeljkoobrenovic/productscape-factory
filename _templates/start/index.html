@@ -904,6 +904,8 @@
             toggle.setAttribute('aria-expanded', String(open));
             toggle.nextElementSibling.hidden = !open;
             if (!filterInput.value.trim()) {
+                // Accordion: opening a top-level group closes all the others.
+                if (open) collapseOthers(id);
                 open ? expanded.add(id) : expanded.delete(id);
             }
             // Opening a section also shows its overview page.
@@ -930,6 +932,15 @@
             if (isOpen !== (event.key === 'ArrowRight')) document.activeElement.click();
         }
     });
+
+    function collapseOthers(id) {
+        expanded.clear();
+        tree.querySelectorAll('.nav-toggle[data-toggle]').forEach(other => {
+            if (other.dataset.toggle === id || other.getAttribute('aria-expanded') !== 'true') return;
+            other.setAttribute('aria-expanded', 'false');
+            other.nextElementSibling.hidden = true;
+        });
+    }
 
     function setAllExpanded(open) {
         expanded.clear();
@@ -1055,6 +1066,7 @@
     function revealActive(item) {
         if (!item || filterInput.value.trim()) return;
         if (!expanded.has(item.section.id)) {
+            expanded.clear();
             expanded.add(item.section.id);
             renderSidebar();
         }
