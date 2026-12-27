@@ -2182,7 +2182,7 @@
             ['Depended on by', incomingBricks.length + incomingExternal.length, 'dependencies'],
         ];
         let out = '<div class="ov">';
-        const facts = [brick.type, brick.status].filter(Boolean);
+        const facts = [brick.type, brick.status${ownership_facts}].filter(Boolean);
         if (facts.length) {
             out += '<div class="ov-facts">' + facts.map(fact => '<span class="ov-fact">' + escapeHomeHtml(fact) + '</span>').join('') + '</div>';
         }

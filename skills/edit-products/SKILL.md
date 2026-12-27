@@ -38,6 +38,8 @@ Optionally compare `maas` in productscape-examples for modeling depth.
         "name": "Parking and Curb Operations Platform",
         "icon": "mpdu.png",
         "type": "B2B / B2G Operations",
+        "ownerId": "operations",            // optional → teams/teams.json team id
+        "availableFrom": "2027-Q2",         // optional: YYYY, YYYY-Qn or YYYY-MM; also availableUntil
         "primaryCustomers": [
           { "id": "mpdu", "name": "Municipal Parking Director" }   // → customers.json persona id
         ]
@@ -47,6 +49,15 @@ Optionally compare `maas` in productscape-examples for modeling depth.
   }
 }
 ```
+
+## Owners — teams/teams.json (optional)
+
+```json
+{ "teams": [ { "id": "operations", "name": "City Operations", "description": "…" } ] }
+```
+
+Teams own products and bricks through `ownerId`. See the domain model reference for what the
+owner and the dates mean.
 
 ## Exact schema — deployment.json
 

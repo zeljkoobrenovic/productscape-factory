@@ -1284,6 +1284,7 @@ def flatten_product_bricks(payload):
                 'links': node.get('links', []),
                 'layers': normalize_brick_layers(node),
                 'dataDependencies': node.get('dataDependencies', []),
+                **{key: node[key] for key in ('ownerId', 'availableFrom', 'availableUntil') if node.get(key)},
                 'brickDependencies': node.get('brickDependencies', []),
                 'externalSystemsThisBrickDependsOn': node.get('externalSystemsThisBrickDependsOn', node.get('externalSystemDependencies', [])),
                 'externalSystemsDependingOnThisBrick': node.get('externalSystemsDependingOnThisBrick', []),

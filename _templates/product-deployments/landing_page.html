@@ -1704,7 +1704,7 @@ ${tabs_script}
             ['Own bricks', bricks.length - shared, 'BricksTab'],
         ];
         let html = '<div class="ov">';
-        if (product.type) html += '<div class="ov-facts"><span class="ov-fact">' + escapeHtml(product.type) + '</span></div>';
+        if (product.type) html += '<div class="ov-facts"><span class="ov-fact">' + escapeHtml(product.type) + '</span></div>';${ownership_facts}
         html += '<div class="ov-tiles">' + tiles.map(([label, value, tab]) =>
             '<button class="ov-tile' + (value ? '' : ' zero') + '" onclick="openTab(\'' + tab + '\')"><span class="ov-tile-value">' + value +
             '</span><span class="ov-tile-label">' + escapeHtml(label) + '</span></button>').join('') + '</div>';

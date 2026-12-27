@@ -37,6 +37,17 @@ def domain_docs_path(domain_id, *parts):
     return domain_paths.domain_docs_path(domain_id, *parts, domains_root=project_paths.DOMAINS_ROOT)
 
 
+def ownership_facts(domain_id, item):
+    """Owner and availability of a product or brick as short texts; empty when the source does not say."""
+    teams = load_json_if_exists(domain_source_path(domain_id, 'teams/teams.json'), {}).get('teams', [])
+    names = {team['id']: team['name'] for team in teams}
+    owner = item.get('ownerId')
+    return [text for text, value in (
+        (f'Owner: {names.get(owner, owner)}', owner),
+        (f'Available from {item.get("availableFrom")}', item.get('availableFrom')),
+        (f'Available until {item.get("availableUntil")}', item.get('availableUntil'))) if value]
+
+
 def today_string():
     return datetime.date.today().strftime('%Y-%m-%d')
 

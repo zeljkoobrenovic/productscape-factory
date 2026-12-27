@@ -11,6 +11,7 @@ from generator_common import (
     build_customers_lookup as build_customers_and_kpi_lookup,
     copy_icons as copy_icons_common,
     enter_docs_root,
+    ownership_facts,
     render_breadcrumbs as render_breadcrumbs_from,
     today_string,
 )
@@ -220,6 +221,13 @@ def build_product_context(product, deployment, streams, customers):
     return product_streams, product_customers, jobs
 
 
+def ownership_script(product):
+    """One statement that adds the owner and dates to the overview; empty when the source does not name them."""
+    facts = ownership_facts(domain['id'], product)
+    return facts and "\n        html += '<div class=\"ov-facts\">' + " + json.dumps(facts) + \
+        ".map(fact => '<span class=\"ov-fact\">' + escapeHtml(fact) + '</span>').join('') + '</div>';" or ''
+
+
 def create_landing_pages(products, docs_folder):
     os.makedirs(os.path.join(docs_folder, 'landing_pages'), exist_ok=True)
 
@@ -247,6 +255,7 @@ def create_landing_pages(products, docs_folder):
                                     'domain_name': domain['name'],
                                     'product_name': product['name']
                                 }))
+                                .replace('${ownership_facts}', ownership_script(product))
                                 .replace('${date}', date_string)
                                 .replace('${config}', json.dumps(site_config))
                                 .replace('${all_products}', json.dumps(products['portfolio']['products']))

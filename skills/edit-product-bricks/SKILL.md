@@ -90,6 +90,8 @@ right or generation/validation fails.
   "name": "Trip Request and Intent Capture",
   "type": "full-stack",                  // → metadata.brickTypes[].id
   "status": "sustaining",                // → metadata.brickStatuses[].id
+  "ownerId": "growth",                   // optional → teams/teams.json team id
+  "availableFrom": "2027-Q2",            // optional: YYYY, YYYY-Qn or YYYY-MM; also availableUntil
   "description": "…",
   "links": [                                  // grouped; rendered in the Links tab
     { "group": "Evidence", "description": "…",

@@ -155,6 +155,36 @@ class ToolkitCLI(unittest.TestCase):
         self.assertIn('<img src="media/domain-overview.png" alt="Overview of &quot;the&quot; domain.">', html)
         self.assertTrue((page.parent / 'media/domain-overview.png').is_file())
 
+    def test_owners_and_dates_are_optional_checked_and_shown(self):
+        domain = self.create()
+        products, bricks, teams = (domain / p for p in (
+            'product-deployments/products.json', 'product-bricks/product-bricks.json', 'teams/teams.json'))
+        def write(**fields):
+            products.write_text(json.dumps({'portfolio': {'products': [{'id': 'shop', 'name': 'Shop', 'type': 'App', **fields}]}}))
+            bricks.write_text(json.dumps({'rootGroups': [{'name': 'G', 'subGroups': [{'name': 'S', 'bricks': [
+                {'id': 'ordr', 'name': 'Orders', 'type': 'service', 'status': 'invest', 'layers': [], **fields}]}]}]}))
+        pages = lambda: [(self.project / f'docs/sample/test-domain/{p}').read_text() for p in (
+            'product-deployments/landing_pages/shop.html', 'product-bricks/landing_pages/ordr.html')]
+        write()
+        self.command('validate', 'test-domain', '--strict-ids')
+        self.command('build', 'test-domain')
+        for page in pages():
+            self.assertNotIn('Owner: ', page)
+            self.assertNotIn('ownership_facts', page)
+        write(ownerId='sales', availableFrom='2027-Q2')
+        self.assertIn('missing team sales', self.command('validate', 'test-domain', ok=False).stdout)
+        teams.parent.mkdir()
+        teams.write_text(json.dumps({'teams': [{'id': 'sales', 'name': "Sales 'n Service"}]}))
+        self.command('validate', 'test-domain', '--strict-ids')
+        self.command('build', 'test-domain')
+        for page in pages():
+            self.assertIn("Owner: Sales 'n Service", page)
+            self.assertIn('Available from 2027-Q2', page)
+        for fields, message in (({'availableFrom': 'soon'}, 'does not match pattern'),
+                                ({'availableFrom': '2027-Q2', 'availableUntil': '2027-05'}, 'before it is available')):
+            write(**fields)
+            self.assertIn(message, self.command('validate', 'test-domain', ok=False).stdout)
+
     def test_two_projects_do_not_share_domain_sources(self):
         self.create()
         first = self.project

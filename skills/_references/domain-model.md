@@ -31,6 +31,7 @@ dirty worktree before regenerating.
 | Start / domain config | `start/config.json` | `generate-start-docs.py` |
 | Customers | `customers/customers.json`, `customers/insights.json`, `customers/links.json`, `customers/relations.json` | `generate-customers-docs.py` |
 | Products & deployment | `product-deployments/products.json`, `deployment.json` | `generate-products-docs.py` |
+| Teams (optional) | `teams/teams.json` | shown on product and brick pages |
 | Product bricks | `product-bricks/product-bricks.json` | `generate-product-bricks-docs.py` |
 | Streams | `product-bricks/product-stream.json` | `generate-product-bricks-docs.py` |
 | Data assets | `data/data-assets.json` | `generate-product-bricks-docs.py` |
@@ -73,7 +74,17 @@ products.json
 
 deployment.json
   channels[].channels[].deployedBricks[].brickId ─▶ product-bricks.json brick id
+
+teams.json (optional)
+  team.id ─────────────────┬─▶ products.json       portfolio.products[].ownerId
+                           └─▶ product-bricks.json brick.ownerId
 ```
+
+`ownerId`, `availableFrom` and `availableUntil` are optional on products and bricks. A team is
+who decides about the item and answers for it, not everyone who works on it; name one. The dates say
+when customers can first and last use the item, as `YYYY`, `YYYY-Qn` or `YYYY-MM`: use the precision
+your source has. Leave them out when unknown, and for items that are simply live with no end in sight.
+Never derive a team from a page about something else; mark proposed teams as proposed.
 
 When you add or rename an entity, update **every** referencing file in the same
 edit. The validator catches brick/module breakage; customer- and

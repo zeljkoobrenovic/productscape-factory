@@ -22,6 +22,7 @@ SCHEMA_BY_ARTIFACT = {
     'customers/links.json': 'links.schema.json',
     'product-deployments/products.json': 'products.schema.json',
     'product-deployments/deployment.json': 'deployment.schema.json',
+    'teams/teams.json': 'teams.schema.json',
     'product-bricks/product-bricks.json': 'product-bricks.schema.json',
     'product-bricks/product-stream.json': 'product-stream.schema.json',
     'data/data-assets.json': 'data-assets.schema.json',
@@ -537,6 +538,34 @@ def validate_cross_references(domain_dir, bricks, errors):
                             errors.append(f'{domain_dir.name}: product {product.get("id", "?")} references missing customer {primary_id}')
 
 
+def period_end(value):
+    """Last month of a YYYY, YYYY-Qn or YYYY-MM period, so that periods of different precision compare."""
+    year, _, part = str(value).partition('-')
+    return f'{year}-{int(part[1:]) * 3:02d}' if part.startswith('Q') else f'{year}-{part or "12"}'
+
+
+def validate_ownership(domain_dir, errors):
+    """ownerId of products and bricks -> teams/teams.json; availableFrom before availableUntil."""
+    def read(relative):
+        try:
+            return json.loads((domain_dir / relative).read_text())
+        except (OSError, ValueError):
+            return {}  # load/parse failures are reported as errors elsewhere
+
+    teams = [t.get('id') for t in read('teams/teams.json').get('teams', []) or [] if isinstance(t, dict)]
+    _report_duplicates(domain_dir, 'team', teams, errors)
+    products = (read('product-deployments/products.json').get('portfolio') or {}).get('products', []) or []
+    items = [('product', p) for p in products if isinstance(p, dict)]
+    items += [('brick', b) for b in iter_product_bricks(read('product-bricks/product-bricks.json'))]
+    for kind, item in items:
+        where = f'{domain_dir.name}: {kind} {item.get("id", "?")}'
+        if item.get('ownerId') and item['ownerId'] not in teams:
+            errors.append(f'{where} ownerId references missing team {item["ownerId"]} (teams/teams.json)')
+        start, end = item.get('availableFrom'), item.get('availableUntil')
+        if start and end and period_end(end) < period_end(start):
+            errors.append(f'{where} is available until {end}, before it is available from {start}')
+
+
 JOURNEY_STAGES = ['Trigger', 'Discovery', 'Evaluation', 'Trial', 'Engagement', 'Retention']
 
 
@@ -640,6 +669,7 @@ def validate_domain(domain_dir, strict_ids=False):
 
     validate_cross_references(domain_dir, bricks, errors)
     validate_relations(domain_dir, errors)
+    validate_ownership(domain_dir, errors)
     validate_journey_stages(domain_dir, warnings)
     return errors, warnings, len(json_payloads), len(bricks)
 

@@ -8,6 +8,7 @@ from generator_common import (
     copy_icons,
     enter_docs_root,
     load_json_if_exists,
+    ownership_facts,
     today_string,
 )
 from product_bricks_support import (
@@ -299,6 +300,7 @@ def create_landing_pages(bricks, products, customers, deployment_payload=None, s
                             .replace('${date}', date_string)
                             .replace('${config}', json.dumps(site_config))
                             .replace('${brick_data}', json.dumps(brick))
+                            .replace('${ownership_facts}', ''.join(', ' + json.dumps(f) for f in ownership_facts(domain['id'], brick)))
                             .replace('${common_style}', common_style)
                             .replace('${breadcrumbs_style}', breadcrumbs_style)
                             .replace('${breadcrumbs_script}', breadcrumbs_script)
