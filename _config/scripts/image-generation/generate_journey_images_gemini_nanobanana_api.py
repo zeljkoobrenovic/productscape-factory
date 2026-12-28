@@ -26,7 +26,7 @@ from project_paths import DOMAINS_ROOT as PRODUCT_DOMAINS_DIR, PROJECT_ROOT
 from domain_paths import list_domain_files
 from generate_customer_icons_gemini_nanobanana_api import find_existing_image
 PROMPT_INSPIRATION_PATH = SCRIPT_PATH.parent / "customer-journeys.md"
-DEFAULT_MODEL = "gemini-3-pro-image-preview"
+DEFAULT_MODEL = "gemini-nano-banana-3"
 DEFAULT_QUALITY = "low"
 DEFAULT_OUTPUT_FORMAT = "png"
 API_URL_TEMPLATE = (
@@ -494,7 +494,7 @@ def extract_generated_image(payload: dict[str, object], fallback_format: str) ->
         if not isinstance(parts, list):
             continue
         for part in parts:
-            if not isinstance(part, dict):
+            if not isinstance(part, dict) or part.get("thought"):
                 continue
             inline_data = part.get("inlineData") or part.get("inline_data")
             if not isinstance(inline_data, dict):

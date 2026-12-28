@@ -55,7 +55,7 @@ python3 productscapes.py build my-domain --sections value-growth
 ```
 
 The script uses `GEMINI_API_KEY` and the existing Gemini client. Its defaults are
-`gemini-3-pro-image-preview`, `16:9`, and `2K`. Prompts combine the offering's
+`gemini-nano-banana-3`, `16:9`, and `2K`. Prompts combine the offering's
 roles, outcome, value unit, pricing unit, charging model and proof of value with
 an optional `illustrationPrompt`. Four illustrated panels explain what the customer
 gets, what the provider meters, how fees combine and how a buyer can test the
@@ -152,11 +152,11 @@ are `introduction-overview`, `participants-overview` and `walkthrough-overview`.
 container is added only after an image exists. Existing section prose and other
 images are preserved, including when a run is limited or interrupted.
 
-The default model matches the existing Gemini scripts (`gemini-3-pro-image-preview`),
+The default model matches the existing Gemini scripts (`gemini-nano-banana-3`),
 with landscape `16:9` images at `1K`. Use `--model`, `--aspect-ratio`, and
 `--image-size` to change these. Supply credentials through `GEMINI_API_KEY`, or
 select `--api-key-env GOOGLE_API_KEY`. API requests follow Google's
-[Gemini image-generation documentation](https://ai.google.dev/gemini-api/docs/generate-content/gemini-3).
+[Gemini image-generation documentation](https://aistudio.google.com/docs/models/gemini-nano-banana-3).
 
 Files use `media/concept-<term-slug>.<format>`; reordering concepts does not change
 filenames. PNG, JPEG, and WebP responses retain their actual format. Review the
@@ -350,7 +350,7 @@ Useful flags:
 - `--json-only` updates missing `media` references without calling the API
 - `--lightweight` makes the JTBD and journey generators create only job/journey overview images; it skips individual JTBD steps and journey stages and does not add media references for them
 - `--dry-run` prints planned actions only
-- `--model` defaults to `gpt-image-1.5` for OpenAI and `gemini-3-pro-image-preview` for Gemini
+- `--model` defaults to `gpt-image-1.5` for OpenAI and `gemini-nano-banana-3` for Gemini
 - `--api-key-env` on the Gemini script lets you switch between `GEMINI_API_KEY` and `GOOGLE_API_KEY`
 - `generate_journey_images_gemini_nanobanana_api.py` creates:
   - one image for each `customerJourneyStories[]`

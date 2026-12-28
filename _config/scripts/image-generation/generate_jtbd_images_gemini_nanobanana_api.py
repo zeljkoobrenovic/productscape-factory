@@ -14,7 +14,7 @@ import urllib.request
 
 from jtbd_image_generation_common import GeneratedImage, GenerationTarget, build_argument_parser, run_generation
 
-DEFAULT_MODEL = "gemini-3-pro-image-preview"
+DEFAULT_MODEL = "gemini-nano-banana-3"
 DEFAULT_QUALITY = "low"
 API_URL_TEMPLATE = (
     "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
@@ -66,7 +66,7 @@ def extract_generated_image(payload: dict[str, object], fallback_format: str) ->
         if not isinstance(parts, list):
             continue
         for part in parts:
-            if not isinstance(part, dict):
+            if not isinstance(part, dict) or part.get("thought"):
                 continue
             inline_data = part.get("inlineData") or part.get("inline_data")
             if not isinstance(inline_data, dict):

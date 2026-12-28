@@ -35,7 +35,7 @@ PROMPT_INSPIRATION_PATHS = [
     SCRIPT_PATH.parent / "customer-journeys.md",
     SCRIPT_PATH.parent / "customer-journeys.md",
 ]
-DEFAULT_MODEL = "gemini-3-pro-image-preview"
+DEFAULT_MODEL = "gemini-nano-banana-3"
 DEFAULT_OUTPUT_FORMAT = "png"
 API_URL_TEMPLATE = (
     "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
@@ -223,7 +223,7 @@ def extract_generated_image(payload: dict[str, Any], fallback_format: str) -> Ge
         if not isinstance(candidate, dict):
             continue
         for part in ((candidate.get("content") or {}).get("parts") or []):
-            inline = part.get("inlineData") if isinstance(part, dict) else None
+            inline = part.get("inlineData") if isinstance(part, dict) and not part.get("thought") else None
             if not isinstance(inline, dict) or "data" not in inline:
                 continue
             image_bytes = base64.b64decode(inline["data"])

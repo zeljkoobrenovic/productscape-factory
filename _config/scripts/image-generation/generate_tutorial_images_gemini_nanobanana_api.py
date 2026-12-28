@@ -32,7 +32,7 @@ from generate_customer_icons_gemini_nanobanana_api import (
     GeneratedImage, IMAGE_FORMATS, extract_generated_image, image_exists, write_bytes,
 )
 
-DEFAULT_MODEL = 'gemini-3-pro-image-preview'
+DEFAULT_MODEL = 'gemini-nano-banana-3'
 MEDIA_ID = 'concept-illustration'
 
 

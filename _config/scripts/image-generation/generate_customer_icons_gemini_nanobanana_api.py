@@ -31,7 +31,7 @@ sys.path.insert(0, str(REPO_ROOT / "_wiring"))
 from project_paths import DOMAINS_ROOT as PRODUCT_DOMAINS_DIR, PROJECT_ROOT
 
 from domain_paths import list_domain_files
-DEFAULT_MODEL = "gemini-3-pro-image-preview"
+DEFAULT_MODEL = "gemini-nano-banana-3"
 DEFAULT_MAX_RETRIES = 4
 DEFAULT_RETRY_DELAY_SECONDS = 5.0
 API_URL_TEMPLATE = (

@@ -27,7 +27,7 @@ sys.path.insert(0, str(REPO_ROOT / "_wiring"))
 from project_paths import DOMAINS_ROOT as PRODUCT_DOMAINS_DIR, PROJECT_ROOT
 
 from domain_paths import discover_domain_dirs, resolve_domain_dir
-DEFAULT_MODEL = "gemini-3-pro-image-preview"
+DEFAULT_MODEL = "gemini-nano-banana-3"
 API_URL_TEMPLATE = (
     "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
 )
@@ -463,7 +463,7 @@ def call_gemini_nanobanana_api(api_key: str, prompt: str, model: str) -> bytes:
         if not isinstance(parts, list):
             continue
         for part in parts:
-            if not isinstance(part, dict):
+            if not isinstance(part, dict) or part.get("thought"):
                 continue
             text = part.get("text")
             if isinstance(text, str) and text.strip():
