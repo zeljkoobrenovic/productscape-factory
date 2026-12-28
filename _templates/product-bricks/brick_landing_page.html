@@ -815,7 +815,7 @@
             const tab = document.getElementById(id);
             if (tab) tab.textContent = label + ' (' + count + ')';
         };
-        setLabel('tab_streams', 'Streams', brickStreams().length);
+        setLabel('tab_streams', 'Customer Journeys', brickStreams().length);
         setLabel('tab_products', 'Products', linkedProducts.length);
         setLabel('tab_jobs', 'Customer Jobs', new Set(supportedJobs.map(item => item.jobId || item.jobName)).size);
         const modulesTab = document.getElementById('tab_modules');
@@ -841,7 +841,7 @@
 <div style="margin: 20px;">
     <div class="tab" id="primary_tabs">
         <button class="tablinks active" id="tab_overview" onclick="openTab('overview')">Overview</button>
-        <button class="tablinks" id="tab_streams" onclick="openTab('streams')">Streams</button>
+        <button class="tablinks" id="tab_streams" onclick="openTab('streams')">Customer Journeys</button>
         <button class="tablinks" id="tab_products" onclick="openTab('products')">Products</button>
         <button class="tablinks" id="tab_jobs" onclick="openTab('jobs')">Customer Jobs</button>
         <button class="tablinks" id="tab_modules" onclick="openTab('modules')">Modules</button>
@@ -1043,9 +1043,9 @@
         const supportedStreams = brickStreams();
 
         let sectionHtml = '<div class="home-section">';
-        sectionHtml += '<div class="home-section-title">Supported Product Streams</div>';
+        sectionHtml += '<div class="home-section-title">Supported Customer Journeys</div>';
         if (!supportedStreams.length) {
-            sectionHtml += '<div class="activity-muted">No product streams currently reference this brick.</div>';
+            sectionHtml += '<div class="activity-muted">No customer journeys currently reference this brick.</div>';
             sectionHtml += '</div>';
             return sectionHtml;
         }
@@ -1054,7 +1054,7 @@
             sectionHtml += '<div class="home-link-card">';
             sectionHtml += '<div class="home-link-head">';
             sectionHtml += '<img class="home-link-icon" src="../icons/' + escapeHomeHtml(stream.icon || 'stream.png') + '" onerror="this.onerror=null;this.src=\'../icons/stream.png\'">';
-            sectionHtml += '<div style="vertical-align: top"><a target="_blank" rel="noopener noreferrer" href="../stream_pages/' + escapeHomeHtml(stream.id) + '.html"><div class="home-link-title"><div class="page-type-badge" style="font-size: 70%;">Stream</div><br>' + escapeHomeHtml(stream.name) + '</div>';
+            sectionHtml += '<div style="vertical-align: top"><a target="_blank" rel="noopener noreferrer" href="../stream_pages/' + escapeHomeHtml(stream.id) + '.html"><div class="home-link-title"><div class="page-type-badge" style="font-size: 70%;">Customer Journey</div><br>' + escapeHomeHtml(stream.name) + '</div>';
             sectionHtml += '</a></div>';
             sectionHtml += '</div>';
             if (stream.description) {
@@ -2175,7 +2175,7 @@
             ['Customers served', customers.length, 'jobs'],
             ['Customer jobs', jobCount, 'jobs'],
             ['Products', linkedProducts.length, 'products'],
-            ['Streams', streams.length, 'streams'],
+            ['Customer Journeys', streams.length, 'streams'],
             ['Modules', moduleTotal, 'modules'],
             ['Data assets', dataItems.length, 'data'],
             ['Depends on', outgoingBricks.length + outgoingExternal.length, 'dependencies'],
@@ -2202,10 +2202,10 @@
             overviewChipList(linkedProducts, product => overviewChip('../../product-deployments/landing_pages/' + product.id + '.html',
                 '../../product-deployments/icons/' + (product.icon || 'product.png'), '../../product-deployments/icons/product.png',
                 product.name, product.type || '', true), 'products', 'No linked products were inferred for this brick.'), '');
-        out += overviewPanel('Streams', 'streams', streams.length,
+        out += overviewPanel('Customer Journeys', 'streams', streams.length,
             overviewChipList(streams, stream => overviewChip('../stream_pages/' + stream.id + '.html',
                 '../icons/' + (stream.icon || 'stream.png'), '../icons/stream.png', stream.name, stream.group || '', true),
-                'streams', 'No product streams reference this brick.'), '');
+                'streams', 'No customer journeys reference this brick.'), '');
         out += '</div>';
 
         // What it connects to and how it is built.

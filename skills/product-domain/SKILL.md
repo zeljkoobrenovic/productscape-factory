@@ -25,15 +25,15 @@ site under `docs/`. No framework, no build system. Edit JSON in `_config/**`; tr
 |---|---|
 | Build a complete new domain from scratch | `new-product-domain` |
 | Explain a domain to a newcomer, with key concepts, history, and challenges | `create-domain-tutorial` |
-| Add/edit customer groups, personas, JTBD, journeys, KPI pyramids, per-customer strategy, insights | `edit-customers` |
+| Add/edit customer groups, personas, JTBD, adoption journeys, KPI pyramids, per-customer strategy, insights | `edit-customers` |
 | Set domain framing, vision, cross-cutting strategy & KPIs, `start/config.json` | `set-domain-strategy` |
 | Add/edit products, interfaces, deployment channels & environments | `edit-products` |
 | Add/edit product bricks, layers, modules, brick/data dependencies | `edit-product-bricks` |
-| Add/edit product streams and flows | `edit-streams` |
+| Add/edit customer journeys and flows | `edit-streams` |
 | Add/edit data assets, stores, classification, governance | `edit-data-assets` |
 | Add/edit the competitive landscape | `edit-competition` |
 | Model value/pricing metrics, selling, growth strategy, TAM/SAM/SOM and economics | `edit-value-growth` |
-| Add domain illustrations, portraits, job/journey overviews or other Productscape imagery | [Productscape illustrations](../_references/illustrations.md), using the Gemini API scripts |
+| Add domain illustrations, portraits, job/adoption-journey overviews or other Productscape imagery | [Productscape illustrations](../_references/illustrations.md), using the Gemini API scripts |
 | Check integrity & realism / find gaps & imbalance | `audit-domain-balance` |
 | Validate JSON + references and regenerate docs | `validate-domain` |
 
@@ -57,7 +57,7 @@ user explicitly selects another provider.
 ## Scope note
 
 The live artifact set is: start, customers (+insights), products/deployment,
-product-bricks (+streams, +evidence), data-assets, and competition.
+product-bricks (+customer journeys, +evidence), data-assets, and competition.
 An optional `business/value-growth.json` connects customer value, commercial strategy,
 market opportunity and economics, authored by `edit-value-growth`.
 An optional `tutorial/tutorial.json` provides a general introduction, authored by

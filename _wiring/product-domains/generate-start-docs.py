@@ -78,7 +78,7 @@ def customers_section(domain_id):
                 customer.get('description'))))
     return {'id': 'customers', 'title': 'Customers', 'link': '../customers/index.html',
             'icon': '../customers/icons/logo.png', 'groups': group_items(entries), 'views': [
-                view('Jobs & Journeys', '../customers/index.html#visual-overview', '../customers/icons/customer.png'),
+                view('Jobs & Adoption Journeys', '../customers/index.html#visual-overview', '../customers/icons/customer.png'),
                 view('Customer Network', '../customers/index.html#relations', '../customers/icons/care.png'),
                 view('KPI Tree', '../customers/index.html#kpi-tree', '../customers/icons/kpi.png'),
             ]}
@@ -123,7 +123,7 @@ def bricks_sections(domain_id):
          'icon': '../product-bricks/icons/logo.png', 'groups': group_items(brick_entries), 'views': [
              view('Dependencies', '../product-bricks/index.html#dependencies', '../product-bricks/icons/integration.png'),
          ]},
-        {'id': 'streams', 'title': 'Streams', 'link': '../product-bricks/index.html#streams',
+        {'id': 'streams', 'title': 'Customer Journeys', 'link': '../product-bricks/index.html#streams',
          'icon': '../product-bricks/icons/stream.png', 'groups': group_items(stream_entries)},
         {'id': 'data', 'title': 'Data Assets', 'link': '../product-bricks/index.html#data',
          'icon': '../product-bricks/icons/data-asset.png', 'groups': group_items(asset_entries)},

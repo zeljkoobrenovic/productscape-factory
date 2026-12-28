@@ -41,7 +41,7 @@ The page is `docs/<group>/<domain>/value-growth/index.html`, under Business.
   counters, invoice components and comparison worksheets, with short labels.
   Distinguish customer funds and outcomes from provider fees, alternative plans
   from additive charges, and a proposed measurement from a proven improvement.
-  Keep operational workflows in customer job, journey and tutorial illustrations.
+  Keep operational workflows in customer job, adoption journey and tutorial illustrations.
   Run `python3 productscapes.py images <domain-id> --kind offerings --dry-run` to
   preview scope, then omit `--dry-run` to generate with the configured Gemini key.
   The script links one local `image` per offering. Review its scene and alt text;

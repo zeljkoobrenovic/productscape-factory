@@ -504,7 +504,7 @@ ${tabs_script}
         <div class="tab">
             <button class="tablinks active" id="tab_HomeTab" onclick="openTab('HomeTab')">Home</button>
             <button class="tablinks" id="tab_JobsTab" onclick="openTab('JobsTab')">Jobs To Be Done</button>
-            <button class="tablinks" id="tab_JourneysTab" onclick="openTab('JourneysTab')">Journeys</button>
+            <button class="tablinks" id="tab_JourneysTab" onclick="openTab('JourneysTab')">Adoption Journeys</button>
             <button class="tablinks" id="tab_KPITab" onclick="openTab('KPITab')">KPIs</button>
             <button class="tablinks" id="tab_RoadmapTab" onclick="openTab('RoadmapTab')">Product Vision</button>
             <button class="tablinks" id="tab_InsightsTab" onclick="openTab('InsightsTab')">Insights</button>
@@ -911,7 +911,7 @@ ${tabs_script}
     function addJourneys() {
         const journeys = customer.customerJourneyStories || [];
         if (!journeys.length) {
-            document.getElementById('Journeys').innerHTML = '<div class="group">No customer journeys defined for this customer yet.</div>';
+            document.getElementById('Journeys').innerHTML = '<div class="group">No adoption journeys defined for this customer yet.</div>';
             return;
         }
 

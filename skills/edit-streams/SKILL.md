@@ -1,26 +1,30 @@
 ---
 name: edit-streams
-description: "Create or edit product streams for a product domain: outcome-based streams, their outcomes, brick dependencies, and end-to-end flows with steps, key facts, pain points, and step-level dependencies in _config/product-domains/group/domain/product-bricks/product-stream.json. Use when adding a stream, modeling a customer/operator journey as a flow, or wiring stream and step dependencies to product bricks. Keeps stream IDs consistent with JTBD streamsNeeded."
+description: "Create or edit customer journeys for a product domain: outcome-based customer journeys, their outcomes, brick dependencies, and end-to-end flows with steps, key facts, pain points, and step-level dependencies in _config/product-domains/group/domain/product-bricks/product-stream.json. Use when adding a customer journey, modeling a customer or operator journey as a flow, or wiring customer journey and step dependencies to product bricks. Keeps customer journey IDs consistent with JTBD streamsNeeded."
 ---
 
 Read [workspace paths](../_references/workspace.md) when using this skill in a separate data repository.
 
-# Edit Streams
+# Edit Customer Journeys
 
-Authoring skill for `product-bricks/product-stream.json`. Streams are the
-outcome-oriented, cross-brick journeys that sit above bricks. Read
+The files, fields and this skill's name still say "stream"; the site says "customer journey".
+Do not confuse them with adoption journeys (`customerJourneyStories`), which
+belong to `edit-customers`.
+
+Authoring skill for `product-bricks/product-stream.json`. Customer journeys are the
+outcome-oriented, cross-brick flows that sit above bricks. Read
 [domain model](../_references/domain-model.md) first, and **read the existing file plus
 the relevant toolkit schema (optionally compare `ride-sharing-marketplace` in productscape-examples) before editing.**
 
 ## Method (what good looks like)
 
-- A **stream** is an outcome-based journey ("Book and Complete a Reliable Trip") that
-  composes multiple bricks, not a single capability. Streams are durable and
+- A **customer journey** is an outcome-based flow ("Book and Complete a Reliable Trip") that
+  composes multiple bricks, not a single capability. Customer journeys are durable and
   customer/operator-meaningful.
-- Each stream names concrete **outcomes**, the **bricks** it depends on, and one or
+- Each customer journey names concrete **outcomes**, the **bricks** it depends on, and one or
   more **flows** broken into real steps with decisions, key facts, and pain points.
-- Streams are the bridge between customer JTBD (`customers.json` →
-  `jobsToBeDone[].steps[].streamsNeeded[].id`) and bricks. Keep stream IDs stable.
+- Customer journeys are the bridge between customer JTBD (`customers.json` →
+  `jobsToBeDone[].steps[].streamsNeeded[].id`) and bricks. Keep customer journey IDs stable.
 
 ## Exact schema
 
@@ -39,7 +43,7 @@ the relevant toolkit schema (optionally compare `ride-sharing-marketplace` in pr
 }
 ```
 
-### stream object
+### Customer journey object (`streams[]` item)
 
 ```json
 {
@@ -82,9 +86,9 @@ the relevant toolkit schema (optionally compare `ride-sharing-marketplace` in pr
 
 - `brickDependencies[].targetBrickId` and flow `steps[].dependencies[].id` (type
   `brick`) → real brick ids in `product-bricks.json`.
-- A stream id is referenced by `customers.json`
+- A customer journey id is referenced by `customers.json`
   (`jobsToBeDone[].steps[].streamsNeeded[].id`) and by
-  When you rename a stream id,
+  When you rename a customer journey id,
   update both.
 
 ## After editing
@@ -92,12 +96,12 @@ the relevant toolkit schema (optionally compare `ride-sharing-marketplace` in pr
 1. `python3 productscapes.py validate <domain-id> --strict-ids`.
 2. Regenerate: from the project root,
    `python3 productscapes.py build <domain-id>
-   (the bricks generator also builds stream pages).
-3. Report streams/flows added or changed and the brick links wired.
+   (the bricks generator also builds customer journey pages).
+3. Report customer journeys/flows added or changed and the brick links wired.
 
 ## Avoid
 
-- A "stream" that is really a single brick or a UI task.
+- A "customer journey" that is really a single brick or a UI task.
 - Step dependencies pointing at non-existent bricks.
-- Renaming a stream id without updating JTBD `streamsNeeded`.
+- Renaming a customer journey id without updating JTBD `streamsNeeded`.
 - Flows with no steps, or steps with no key facts / pain points / dependencies.

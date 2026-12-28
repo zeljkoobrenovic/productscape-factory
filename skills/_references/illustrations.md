@@ -6,7 +6,7 @@ Use the repository's Gemini API scripts in `_config/scripts/image-generation/`
 for Productscape illustrations. Run them through `python3 productscapes.py images`
 from the data project, or invoke the relevant script with `--project` or
 `--domain-dir` when its additional options are needed. This applies to domain and
-deployment overviews, portraits, jobs, journeys, relationship maps, stress
+deployment overviews, portraits, jobs, adoption journeys, relationship maps, stress
 scenarios, tutorials and offerings.
 
 Do not substitute the generic imagegen skill, built-in `image_gen`, an OpenAI image
@@ -50,18 +50,18 @@ For `--show-prompts`, `--scene`, `--model`, or `--api-key-env`, invoke the relev
 script directly; the public CLI does not forward every generator option.
 
 The toolkit's `run.sh <domain-folder> --lightweight` wrapper runs portraits,
-job/journey overviews, relationships, stress scenarios and tutorial imagery. It
+job/adoption-journey overviews, relationships, stress scenarios and tutorial imagery. It
 omits general KPI/product-brick icon generation. This wrapper does not produce
 the domain overview; add `--kind overview` separately when requested.
 
-The public CLI's `--lightweight` flag only reduces job/journey targets; it does
+The public CLI's `--lightweight` flag only reduces job/adoption-journey targets; it does
 **not** exclude the `icons` kind from a default `--kind all` run. For a request
 that excludes KPI/product-brick icons, use the lightweight wrapper or select
 individual generators, including the dedicated customer portrait script.
 Inspect the matching dry-run targets before a paid batch. Use individual
 generators when the user excludes tutorials or otherwise narrows the set.
 
-Lightweight job/journey generation preserves existing step/stage media; it does
+Lightweight job/adoption-journey generation preserves existing step/stage media; it does
 not delete earlier artwork. Use `--overwrite` only for requested regeneration,
 and preserve explicit exclusions.
 

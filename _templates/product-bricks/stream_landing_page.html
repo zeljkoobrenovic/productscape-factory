@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231d4ed8'/><rect x='18' y='22' width='30' height='24' rx='4' fill='white'/><rect x='52' y='22' width='30' height='24' rx='4' fill='%2393c5fd'/><rect x='18' y='54' width='64' height='24' rx='4' fill='%23dbeafe'/></svg>">
-    <title>${stream_name} — Stream (${domain_name})</title>
+    <title>${stream_name} — Customer Journey (${domain_name})</title>
 
     ${common_style}
     ${tokens_style}
@@ -708,7 +708,7 @@
             parts.push(stream.rootGroup);
         }
         if (!parts.length) {
-            parts.push('Stream');
+            parts.push('Customer Journey');
         }
         return parts.join(' / ');
     }
@@ -726,7 +726,7 @@
     headerHtml += '<img class="header-icon" src="../icons/' + escapeHtml(currentStream.icon || 'stream.png') + '" alt="" onerror="this.onerror=null;this.src=\'../icons/stream.png\'">';
     headerHtml += '<div>';
     headerHtml += '<div class="header-meta">';
-    headerHtml += '<div class="page-type-badge">Stream</div>';
+    headerHtml += '<div class="page-type-badge">Customer Journey</div>';
     headerHtml += escapeHtml(streamMetaPath(currentStream)) + ' / <span style="color:blue;font-weight:bold;">' + escapeHtml((currentStream.id || '').toUpperCase()) + '</span></div>';
     headerHtml += '<div class="header-title">' + escapeHtml(currentStream.name || currentStream.id) + '</div>';
     headerHtml += '<div class="header-copy">' + escapeHtml(currentStream.description || '') + '</div>';
@@ -816,7 +816,7 @@
                     html += '<div class="card-copy"><strong>In:</strong> ' + escapeHtml(job.products.join(', ')) + '</div>';
                 }
                 if (job.supportRationale) {
-                    html += '<div class="card-copy"><strong>Why this stream matters here:</strong> ' + escapeHtml(job.supportRationale) + '</div>';
+                    html += '<div class="card-copy"><strong>Why this journey matters here:</strong> ' + escapeHtml(job.supportRationale) + '</div>';
                 }
                 if ((job.usedInSteps || []).length) {
                     html += '<ul class="list">' + job.usedInSteps.map(step => '<li>' + escapeHtml(step.step || step.description || '') + '</li>').join('') + '</ul>';
@@ -890,7 +890,7 @@
             ['Customer jobs', jobCount, 'jobs'],
         ];
         let html = '<div class="ov">';
-        const facts = [currentStream.type ? currentStream.type.replaceAll('-', ' ') : '', currentStream.group].filter(Boolean);
+        const facts = [currentStream.type ? currentStream.type.replace(/-stream$/, '').replaceAll('-', ' ') : '', currentStream.group].filter(Boolean);
         if (facts.length) {
             html += '<div class="ov-facts">' + facts.map(fact => '<span class="ov-fact">' + escapeHtml(fact) + '</span>').join('') + '</div>';
         }
@@ -902,13 +902,13 @@
         html += '<div class="ov-section-title">What it achieves</div><div class="ov-grid">';
         html += overviewPanel('Outcomes', null, outcomes.length, outcomes.length
             ? '<ul class="ov-outcomes">' + outcomes.map(outcome => '<li>' + escapeHtml(outcome) + '</li>').join('') + '</ul>'
-            : '<div class="ov-empty">No outcomes listed for this stream.</div>', '');
+            : '<div class="ov-empty">No outcomes listed for this journey.</div>', '');
         html += overviewPanel('Flows', 'flows', flows.length, overviewChipList(flows, flow => {
             const summary = summarizeFlow(flow);
             const steps = (flow.steps || []).length;
             const meta = [steps + (steps === 1 ? ' step' : ' steps'), summary.actor].filter(Boolean).join(' · ');
             return overviewChip('#flows', '', '', flow.title || flow.id, meta, false);
-        }, 'flows', 'No flows listed for this stream.'), '');
+        }, 'flows', 'No flows listed for this journey.'), '');
         html += '</div>';
 
         // Who it serves and what it is built from.
@@ -1052,7 +1052,7 @@
         let html = '<div class="page">';
         let count = 0;
         if (!groups.length) {
-            html += '<div class="muted">No links are configured for this stream.</div>';
+            html += '<div class="muted">No links are configured for this journey.</div>';
         }
         groups.forEach(group => {
             html += '<div class="links-group">';

@@ -33,12 +33,24 @@ dirty worktree before regenerating.
 | Products & deployment | `product-deployments/products.json`, `deployment.json` | `generate-products-docs.py` |
 | Teams (optional) | `teams/teams.json` | shown on product and brick pages |
 | Product bricks | `product-bricks/product-bricks.json` | `generate-product-bricks-docs.py` |
-| Streams | `product-bricks/product-stream.json` | `generate-product-bricks-docs.py` |
+| Customer journeys | `product-bricks/product-stream.json` | `generate-product-bricks-docs.py` |
 | Data assets | `data/data-assets.json` | `generate-product-bricks-docs.py` |
 | Competition | `business/competition.json` | `generate-competition-docs.py` |
 | Value & Growth (optional) | `business/value-growth.json` | `generate-value-growth-docs.py` |
 | Beginner tutorial (optional, no evidence/model references required) | `tutorial/tutorial.json` | `generate-tutorial-docs.py` |
 | Domain brief | `_domain/DOMAIN.md` | (narrative, not generated) |
+
+## Names on the site and names in the files
+
+Two names on the site differ from the names in the JSON. Files, fields and page
+addresses keep the older names so existing data and links stay valid.
+
+| On the site | In the files | What it is |
+|---|---|---|
+| Customer journey | `product-stream.json`, `streams[]`, `streamsNeeded`, `streamIds` | how someone gets something done from start to finish, and the bricks that make it work |
+| Adoption journey | `customerJourneyStories[]` | how a customer discovers, tries and stays with the product |
+
+"Value streams" belong to the portfolio (EA) view and are not a Productscape term.
 
 ## ID conventions (enforced by `validate-domain-model.py --strict-ids`)
 
@@ -46,7 +58,7 @@ dirty worktree before regenerating.
   matching `^[a-z0-9][a-z0-9._:-]*$`. Exceptions: `evidence-ids` values and
   `keyResultId` may contain regex/path-like characters.
 - Customer / brick IDs are short stable codes (`ridu`, `drvu`, `trip`, `disp`).
-  Stream / asset / insight IDs are hyphenated slugs
+  Customer journey / asset / insight IDs are hyphenated slugs
   (`rider-book-and-complete-a-reliable-trip`, `customer-profile`, `rsm-01`).
 - Product-brick **module** IDs must start with `module-`.
 - IDs are stable: renaming an ID breaks every cross-file reference to it.
@@ -105,17 +117,17 @@ message-consumer, daemon, stateless-service, stateful-service, service, integrat
 `metadata.modulesConfig.layerTypes` / `moduleTypes` (when present) must match these
 sets exactly, and each module type needs a `color`. The shared defaults live in
 `_config/_shared/product-brick-model.json` (same for `brickTypes`/`brickStatuses`,
-and stream `definitions` in `product-stream-model.json`) — domain files only declare these blocks to override
+and customer journey `definitions` in `product-stream-model.json`) — domain files only declare these blocks to override
 the shared model. Source of truth for the fixed sets:
 `_wiring/product-domains/product_bricks_support.py`.
 
-## Customer journey model (fixed)
+## Adoption journey model (fixed)
 
 `customerJourneyStories[].stages[].stage` values are the fixed adoption lifecycle:
 `Trigger → Discovery → Evaluation → Trial → Engagement → Retention` (exactly these
-six, in order). A journey describes how the persona adopts and stays with the
+six, in order). An adoption journey describes how the persona adopts and stays with the
 **product** — never a walkthrough of their work tasks (that belongs in JTBD steps
-and streams). See `edit-customers` for per-stage definitions.
+and customer journeys). See `edit-customers` for per-stage definitions.
 
 ## Customer relations model
 
@@ -123,7 +135,7 @@ and streams). See `edit-customers` for per-stage definitions.
 customer relations rendered as a diagram + filterable table on the customers page:
 `relationTypes[]` (standard ids `commercial`, `operational`, `financial`,
 `information`) and `relations[]` with `from`/`to` = customer ids, `type`, `name`,
-`description`, optional `streamIds[]` = stream ids. Every id must resolve;
+`description`, optional `streamIds[]` = customer journey ids. Every id must resolve;
 `transport-management-and-freight-exchange` is the exemplar.
 
 ## KPI pyramid model (fixed)
@@ -162,7 +174,7 @@ See [workspace paths](workspace.md) for the repository boundary.
 
 ## Optional examples
 
-The separate productscape-examples repository contains `maas` (product usage), `ride-sharing-marketplace` (customers, bricks, streams, data, competition),
+The separate productscape-examples repository contains `maas` (product usage), `ride-sharing-marketplace` (customers, bricks, customer journeys, data, competition),
 and other domains of varying maturity. Compare them when available. The toolkit's
 schemas and starter establish the contracts even when no examples are cloned.
 
@@ -173,7 +185,7 @@ schemas and starter establish the contracts even when no examples are cloned.
   metrics or source-backed claims. Use official URLs for competition stats.
 - Reuse existing JSON schemas and `${...}` template patterns; don't invent parallel
   structures.
-- Keep domain language: customers, product deployments, product bricks, streams,
+- Keep domain language: customers, product deployments, product bricks, customer journeys,
   data assets, competition, and evidence.
 - Every entity must earn its place — a segment/brick that doesn't change a
   decision should be merged or dropped.

@@ -32,13 +32,13 @@ domain), data assets (15+), competitors (8+), insights (8+). Flag
 artifacts that are skeletal (1–2 entries where the reference has many) or absent.
 
 ### Cross-segment coverage
-- Every customer group has personas with JTBD, journeys, KPI pyramids, and
+- Every customer group has personas with JTBD, adoption journeys, KPI pyramids, and
   per-customer `productStrategy`. Flag personas missing any of these.
-- Journey stories use the fixed adoption stages (Trigger, Discovery, Evaluation,
+- Adoption journeys use the fixed adoption stages (Trigger, Discovery, Evaluation,
   Trial, Engagement, Retention) and describe adopting the product. **P1: flag any
-  journey whose stages are task phases ("Preparation", "Award", "Dispatch"…) or
+  adoption journey whose stages are task phases ("Preparation", "Award", "Dispatch"…) or
   whose narratives would read the same without the product — that's a JTBD
-  narrative in journey clothing.**
+  narrative in adoption journey clothing.**
 - Multi-sided domains have distinct segments (buyer/user/operator/partner), not one
   generic "user". Flag collapsed segmentation.
 - Each segment maps to at least one product.
@@ -48,10 +48,10 @@ Walk the spine and flag breaks:
 `customer → JTBD → stream/brick → product (neededBricks) → deployment`
 and `insight → linkedCustomers (customerId, jobIds) → kpis`.
 - Customers with no products serving them.
-- Bricks in `product-bricks.json` referenced by no product or stream
+- Bricks in `product-bricks.json` referenced by no product or customer journey
   (orphan bricks) — and products needing bricks that don't exist.
 - Data assets referenced by no brick's `dataDependencies`.
-- JTBD steps whose `streamsNeeded` point to non-existent streams/bricks.
+- JTBD steps whose `streamsNeeded` point to non-existent customer journeys/bricks.
 
 ### Brick-layer balance
 - Bricks should distribute across the layer model

@@ -39,7 +39,7 @@ Load only the skill you need for the current phase; do the phase, validate, cont
 ## Requirements
 
 - Start with toolkit schemas and `_templates/domain/` for folder structure and required files. Existing example domains are optional.
-- Reuse the repository's established modeling language: customers, product strategy, product deployments, product bricks, streams, data assets, start, evidence, and competition.
+- Reuse the repository's established modeling language: customers, product strategy, product deployments, product bricks, customer journeys, data assets, start, evidence, and competition.
 - Do not invent a new schema if an existing one already fits.
 - Treat `_config/**` as the source of truth. Only create or modify generated `docs/**` when generation is explicitly requested.
 - If different domains use slightly different structures, identify the most current and internally consistent pattern before creating the new one.
@@ -60,13 +60,13 @@ Load only the skill you need for the current phase; do the phase, validate, cont
 - Do not invent business metrics. For every business stat, preserve reported metric name, value, period, scope, source title, and source URL.
 - Preserve reporting scope exactly. If a company reports platform-wide, regional, or adjacent metrics, label that scope rather than rewriting it into a narrower domain claim.
 
-### Customers, JTBD, Journeys, Strategy, And KPIs
+### Customers, JTBD, Adoption journeys, Strategy, And KPIs
 
 - Define materially distinct customer groups, personas, buyers, users, operators, partners, and beneficiaries where relevant.
 - Model jobs to be done as customer progress, not feature usage.
-- Journey stories describe how the customer adopts and stays with the product — never how they perform their job. Use exactly these six stages, in this order: `Trigger`, `Discovery`, `Evaluation`, `Trial`, `Engagement`, `Retention`. Task-phase stages ("Preparation", "Award", "Dispatch") are wrong: that content belongs in JTBD steps or streams.
+- Adoption journeys describe how the customer adopts and stays with the product — never how they perform their job. Use exactly these six stages, in this order: `Trigger`, `Discovery`, `Evaluation`, `Trial`, `Engagement`, `Retention`. Task-phase stages ("Preparation", "Award", "Dispatch") are wrong: that content belongs in JTBD steps or customer journeys.
 - Define `Trigger` as the pain or event that starts the search for a solution, not a work task.
-- In journey stories, define `Discovery` as how customers become aware of the product or offer before active use through channels such as search, referrals, sales outreach, app stores, partner ecosystems, procurement shortlists, internal enablement, or brand touchpoints.
+- In adoption journeys, define `Discovery` as how customers become aware of the product or offer before active use through channels such as search, referrals, sales outreach, app stores, partner ecosystems, procurement shortlists, internal enablement, or brand touchpoints.
 - Define `Evaluation` as how customers decide whether the product is right after discovery and before trial, using alternatives, fit, value, trust, cost, adoption effort, and risk.
 - Do not use `Discovery` or `Evaluation` for in-product search, browsing, or task execution.
 - Define `Trial` as the first bounded real use (pilot, parallel run, first booking), `Engagement` as the product embedded in routine use, and `Retention` as why the customer stays, renews, expands, and advocates.

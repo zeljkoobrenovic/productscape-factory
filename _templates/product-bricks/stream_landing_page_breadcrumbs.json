@@ -6,7 +6,7 @@
     },
     {
       "link": "../index.html",
-      "label": "Streams Index"
+      "label": "Customer Journeys"
     },
     {
       "label": "${stream_name}"

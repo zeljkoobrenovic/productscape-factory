@@ -1,6 +1,6 @@
 ---
 name: edit-product-bricks
-description: "Create or edit product bricks for a product domain: root groups, subgroups, bricks, their layered modules (ui/interfaces/worker/stateless-service/service/integration), brick-to-brick dependencies, data dependencies, and external-system dependencies in _config/product-domains/group/domain/product-bricks/product-bricks.json. Use when adding a brick, restructuring brick groups, adding/moving modules across layers, wiring module or brick dependencies, or linking bricks to data assets. Keeps brick and module IDs consistent across products, deployment, streams, evidence, and data assets."
+description: "Create or edit product bricks for a product domain: root groups, subgroups, bricks, their layered modules (ui/interfaces/worker/stateless-service/service/integration), brick-to-brick dependencies, data dependencies, and external-system dependencies in _config/product-domains/group/domain/product-bricks/product-bricks.json. Use when adding a brick, restructuring brick groups, adding/moving modules across layers, wiring module or brick dependencies, or linking bricks to data assets. Keeps brick and module IDs consistent across products, deployment, customer journeys, evidence, and data assets."
 ---
 
 Read [workspace paths](../_references/workspace.md) when using this skill in a separate data repository.
@@ -25,7 +25,7 @@ right or generation/validation fails.
 - **Three meaningful levels**: root group (durable product/platform area) → subgroup
   (related workflows/systems) → brick. A mature domain has **20+ bricks**.
 - Every brick must trace to a customer or business outcome. A brick referenced by
-  no product/stream is an orphan — drop
+  no product/customer journey is an orphan — drop
   or wire it.
 - **Modules live under `layers`** by architectural responsibility, not as a flat list.
   Only include a layer when it has modules.
@@ -212,11 +212,11 @@ add a `dataDependencies.assetId`, it must exist in `data-assets.json` (add it wi
    — this validator deeply checks bricks: layers/module-types, `module-` prefix,
    duplicate brick/module IDs, resolvable module/brick/data dependencies, legacy
    fields, and `modulesConfig` correctness. Fix every error before proceeding.
-   (It does NOT check products/deployment/stream back-references to bricks —
+   (It does NOT check products/deployment/customer journey back-references to bricks —
    verify those by hand or with `audit-domain-balance`.)
 2. Regenerate: from the project root,
    `python3 productscapes.py build <domain-id>
-   (also rebuilds stream/data-asset pages; name/description from the domain's `start/config.json`). Generator wipes the product-bricks docs folder — ensure that area's
+   (also rebuilds customer journey/data-asset pages; name/description from the domain's `start/config.json`). Generator wipes the product-bricks docs folder — ensure that area's
    worktree is clean first.
 3. Report bricks/modules added or changed, dependency wiring, and which referencing
    files you updated.
@@ -229,4 +229,4 @@ add a `dataDependencies.assetId`, it must exist in `data-assets.json` (add it wi
 - Module IDs not starting with `module-`; module types not valid for their layer.
 - `storeIds` in `dataDependencies`; legacy `interface` field in `brickDependencies`.
 - Architecture jargon with no customer/operating relevance; orphan bricks no
-  product/stream uses; inventing external/data references to fill fields.
+  product/customer journey uses; inventing external/data references to fill fields.

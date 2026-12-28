@@ -514,7 +514,7 @@
 
 <div class="tab section-tabs">
     <button class="tablinks active" id="tab_customers" data-tab-subtitle="Every customer segment in this domain, grouped, with what each one cares about. Search by name, group, or need, and open a customer for their full profile." onclick="openTab('customers')">Customers</button>
-    <button class="tablinks" id="tab_visual-overview" data-tab-subtitle="One row per customer with the jobs they need done and the journeys they go through, side by side, so segments can be compared at a glance." data-tab-title="Jobs &amp; Journeys" onclick="openTab('visual-overview')">Jobs &amp; Journeys</button>
+    <button class="tablinks" id="tab_visual-overview" data-tab-subtitle="One row per customer with the jobs they need done and the adoption journeys they go through, side by side, so segments can be compared at a glance." data-tab-title="Jobs &amp; Adoption Journeys" onclick="openTab('visual-overview')">Jobs &amp; Adoption Journeys</button>
     <button class="tablinks" id="tab_relations" data-tab-subtitle="How customers relate to each other, drawn as a network. Toggle relation types to focus on one kind of connection." data-tab-title="Customer Network" onclick="openTab('relations')">Customer Network</button>
     <button class="tablinks" id="tab_kpi-tree" data-tab-subtitle="Every customer's KPI pyramid in one tree, grouped by customer group: the outcome each customer is measured on and the metrics that drive it. Switch between customer and business outcomes, and open a branch to see its drivers." data-tab-title="KPI Tree" onclick="openTab('kpi-tree')">KPI Tree</button>
     <button class="tablinks" id="tab_insights" data-tab-subtitle="Findings shared across customers, each with its evidence and the customers it was drawn from." data-tab-title="Insights" onclick="openTab('insights')">Insights</button>
@@ -884,8 +884,8 @@
             container.innerHTML = '<div class="customer-search-empty">No customers defined for this domain yet.</div>';
             return;
         }
-        let html = '<div class="visual-overview-wrap"><table class="visual-overview-table" aria-label="Customer jobs and journey visual overview">';
-        html += '<thead><tr><th scope="col">Customer</th><th scope="col">Jobs to be done</th><th scope="col">Customer journeys</th></tr></thead><tbody>';
+        let html = '<div class="visual-overview-wrap"><table class="visual-overview-table" aria-label="Customer jobs and adoption journey visual overview">';
+        html += '<thead><tr><th scope="col">Customer</th><th scope="col">Jobs to be done</th><th scope="col">Adoption journeys</th></tr></thead><tbody>';
         customers.forEach(group => {
             (group.customers || []).forEach(customer => {
                 html += '<tr><th scope="row"><a href="landing_pages/' + escapeHtml(customer.id) + '.html">';
@@ -893,7 +893,7 @@
                     '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'icons/customer.png\'">';
                 html += escapeHtml(customer.name) + '</a></th>';
                 html += '<td>' + renderOverviewItems(customer.jobsToBeDone, 'No jobs to be done defined.') + '</td>';
-                html += '<td>' + renderOverviewItems(customer.customerJourneyStories, 'No customer journeys defined.') + '</td></tr>';
+                html += '<td>' + renderOverviewItems(customer.customerJourneyStories, 'No adoption journeys defined.') + '</td></tr>';
             });
         });
         container.innerHTML = html + '</tbody></table></div>';
@@ -1134,7 +1134,7 @@
         html += '<div class="relations-diagram-wrap">' + svg + '</div>';
 
         html += '<div class="relations-table-wrap"><table class="relations-table">';
-        html += '<tr><th>From</th><th>To</th><th>Type</th><th>Relation</th><th>Description</th><th>Via streams</th></tr>';
+        html += '<tr><th>From</th><th>To</th><th>Type</th><th>Relation</th><th>Description</th><th>Via customer journeys</th></tr>';
         if (!rels.length) {
             html += '<tr><td colspan="6" class="relations-empty-row">All relation types are switched off — click a type above to show its relations.</td></tr>';
         }

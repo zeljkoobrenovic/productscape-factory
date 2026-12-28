@@ -1,6 +1,6 @@
 ---
 name: gpa-product-domain-review
-description: "Use in the Productscape project when reviewing `_config/product-domains/**` customer, JTBD, journey, value proposition, KPI, strategy, insights, research evidence, and competition quality before editing or regenerating domain docs; save the review in the domain root `REVIEW.md`."
+description: "Use in the Productscape project when reviewing `_config/product-domains/**` customer, JTBD, adoption journey, value proposition, KPI, strategy, insights, research evidence, and competition quality before editing or regenerating domain docs; save the review in the domain root `REVIEW.md`."
 ---
 
 Read [workspace paths](../_references/workspace.md) when using this skill in a separate data repository.
@@ -28,12 +28,12 @@ Read the source model first:
 
 Treat generated `docs/**` as reference output only. Do not patch generated files during a review.
 
-Do not review product-brick or stream `*-evidence.json` files in this skill. Research/source evidence inside `customers/insights.json` and curated customer-domain links inside `customers/links.json` are in scope.
+Do not review product-brick or customer journey `*-evidence.json` files in this skill. Research/source evidence inside `customers/insights.json` and curated customer-domain links inside `customers/links.json` are in scope.
 
 ## Workflow
 
 1. Identify the modeled business, primary customers, and strategic thesis from the domain brief and customer model.
-2. Map customer groups to personas, jobs, journeys, KPIs, insights, competition pressures, product deployments, and product streams.
+2. Map customer groups to personas, jobs, adoption journeys, KPIs, insights, competition pressures, product deployments, and customer journeys.
 3. Check realism, specificity, and balance before checking syntax. A syntactically valid model can still be strategically weak.
 4. Separate findings into defects, gaps, weak assumptions, and improvement opportunities.
 5. Include exact source-file references and enough context for an editor to fix the issue without rediscovering it.
@@ -56,12 +56,12 @@ Do not review product-brick or stream `*-evidence.json` files in this skill. Res
 - Challenge segments that are just channel labels, generic demographics, or near-duplicates.
 - Check whether each major customer has clear pains, decision criteria, care-abouts, fears, and reasons to choose the product.
 
-### Jobs To Be Done And Journeys
+### Jobs To Be Done And Adoption journeys
 
 - Review jobs as customer progress, not feature usage.
 - Confirm job steps reflect real work, choices, constraints, evidence needs, and handoffs.
 - Check that `Discovery` means pre-use awareness and `Evaluation` means pre-trial choice, not in-product search or task execution.
-- Look for one-step jobs, generic pains, missing recovery paths, missing partner/operator jobs, and weak links to streams or capabilities.
+- Look for one-step jobs, generic pains, missing recovery paths, missing partner/operator jobs, and weak links to customer journeys or capabilities.
 - Confirm job outcomes are observable and map naturally to KPIs.
 
 ### Strategy, Value Proposition, And Horizons
@@ -76,7 +76,7 @@ Do not review product-brick or stream `*-evidence.json` files in this skill. Res
 - Verify KPIs are specific, measurable, and relevant to the customer or business outcome.
 - Challenge invented precision, impossible targets, vanity metrics, and trees with many one-child branches.
 - Check for a healthy mix of north-star, leading, lagging, diagnostic, guardrail, customer, operational, and business metrics.
-- Confirm KPIs connect to jobs, insights, strategy horizons, and product streams where those references exist.
+- Confirm KPIs connect to jobs, insights, strategy horizons, and customer journeys where those references exist.
 
 ### Insights And Research Evidence
 
@@ -103,9 +103,9 @@ Do not review product-brick or stream `*-evidence.json` files in this skill. Res
 
 ### Cross-Model Coherence
 
-- Trace customer jobs to product streams and product bricks. Flag important jobs with no plausible implementation path.
-- Trace strategy and KPIs to product deployments, product streams, product bricks, and data assets where present.
-- Check whether product streams explain customer outcomes rather than just grouping bricks.
+- Trace customer jobs to customer journeys and product bricks. Flag important jobs with no plausible implementation path.
+- Trace strategy and KPIs to product deployments, customer journeys, product bricks, and data assets where present.
+- Check whether customer journeys explain customer outcomes rather than just grouping bricks.
 - Identify imbalance: too much architecture with thin customer value, or rich customer strategy with weak implementation grounding.
 
 ## Output Format

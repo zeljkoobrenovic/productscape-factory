@@ -9,10 +9,10 @@
     const TYPE_META = {
         vision: { label: 'Vision', plural: 'Visions', category: 'strategy', order: 1 },
         job: { label: 'Job to be done', plural: 'Jobs to be done', category: 'strategy', order: 2 },
-        journey: { label: 'Journey step', plural: 'Journey steps', category: 'strategy', order: 3 },
+        journey: { label: 'Adoption journey stage', plural: 'Adoption journey stages', category: 'strategy', order: 3 },
         kpi: { label: 'KPI', plural: 'KPIs', category: 'strategy', order: 4 },
         product: { label: 'Product', plural: 'Products', category: 'implementation', order: 5 },
-        stream: { label: 'Product stream', plural: 'Product streams', category: 'implementation', order: 6 },
+        stream: { label: 'Customer journey', plural: 'Customer journeys', category: 'implementation', order: 6 },
         brick: { label: 'Product brick', plural: 'Product bricks', category: 'implementation', order: 7 },
         competitor: { label: 'Competitor', plural: 'Competition', category: 'strategy', order: 8 }
     };
@@ -20,12 +20,12 @@
     const CATEGORY_META = {
         strategy: {
             label: 'Strategy & Vision',
-            description: 'Customer goals, journeys, measures, and competitive positioning.',
+            description: 'Customer goals, adoption journeys, measures, and competitive positioning.',
             order: 1
         },
         implementation: {
             label: 'Implementation',
-            description: 'Products, product streams, and product bricks that must work differently.',
+            description: 'Products, customer journeys, and product bricks that must work differently.',
             order: 2
         }
     };
@@ -302,7 +302,7 @@
             renderReuseRow(stressor) +
             '<div class="stressor-impacts">' +
             '<div class="impact-section-label">Where that change appears in the productscape</div>' +
-            (impacts.length ? renderStressorImpactGroups(impacts) : '<div class="empty-state"><strong>No affected items mapped</strong>Describe the concrete change, then link it to strategy, products, streams, bricks, or competition.</div>') +
+            (impacts.length ? renderStressorImpactGroups(impacts) : '<div class="empty-state"><strong>No affected items mapped</strong>Describe the concrete change, then link it to strategy, products, customer journeys, bricks, or competition.</div>') +
             '</div>' +
             '</article>';
     }
@@ -390,7 +390,7 @@
         if (!entries.length) {
             container.innerHTML = '';
             empty.hidden = false;
-            empty.innerHTML = '<strong>No affected items to show</strong>Each test can explain what changes in visions, jobs, journeys, KPIs, products, streams, bricks, and competition.';
+            empty.innerHTML = '<strong>No affected items to show</strong>Each test can explain what changes in visions, jobs, adoption journeys, KPIs, products, customer journeys, bricks, and competition.';
             return;
         }
         empty.hidden = true;
@@ -516,7 +516,7 @@
             ['One change affects many items', 'Coordinate the response and check whether responsibilities are too tightly connected.'],
             ['One item changes repeatedly', 'It may carry too many responsibilities, or it may be intentionally central and need extra protection.'],
             ['Several items always change together', 'Their boundary may be unclear, duplicated, or missing a layer that could isolate change.'],
-            ['Many items change for many tests', 'The product may be too tightly connected; revisit how it is divided into products, streams, and bricks.'],
+            ['Many items change for many tests', 'The product may be too tightly connected; revisit how it is divided into products, customer journeys, and bricks.'],
             ['Combine outside changes', 'Test two changed conditions together to reveal effects that neither creates on its own.'],
             ['Untouched items', 'Add different tests before assuming that these items will never need to change.']
         ];

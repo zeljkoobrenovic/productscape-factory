@@ -84,7 +84,7 @@ Use short paragraphs and concrete verbs. Keep the reader's intelligence intact:
 simple language does not mean a childish voice. Use industry terms only when the
 reader will encounter them again; expand necessary acronyms and explain their
 meaning. Avoid product pitches, architecture inventories, assumed software
-knowledge, and unexplained Productscape labels such as “bricks” or “streams”.
+knowledge, and unexplained Productscape labels such as “bricks” or “customer journeys”.
 
 ## Ground claims without requiring an evidence model
 

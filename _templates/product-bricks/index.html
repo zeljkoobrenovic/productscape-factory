@@ -1133,7 +1133,7 @@
             const streamCount = getStreamCatalogItems().length;
             const dataAssetCount = (dataAssetsPayload.assets || []).length;
             document.getElementById('tab_bricks').textContent = 'Bricks (' + brickCount + ')';
-            document.getElementById('tab_streams').textContent = 'Streams (' + streamCount + ')';
+            document.getElementById('tab_streams').textContent = 'Customer Journeys (' + streamCount + ')';
             document.getElementById('tab_data').textContent = 'Data (' + dataAssetCount + ')';
         }
 
@@ -1754,15 +1754,15 @@
             const brickIds = Object.keys(brickUsage).sort((a, b) =>
                 brickUsage[b].length - brickUsage[a].length || String((brickLookup[a] || {}).name || a).localeCompare(String((brickLookup[b] || {}).name || b)));
             if (!brickIds.length) {
-                return '<div class="activity-muted">No stream lists brick dependencies yet.</div>';
+                return '<div class="activity-muted">No journey lists brick dependencies yet.</div>';
             }
             const maxUse = Math.max(...brickIds.map(id => brickUsage[id].length));
             const heat = ['#cde2fb', '#9ec5f4', '#6da7ec', '#3987e5', '#256abf', '#184f95'];
             const heatOf = n => heat[Math.min(heat.length - 1, Math.floor((n - 1) / Math.max(1, maxUse) * heat.length))];
             const name = id => escapeHtml((brickLookup[id] || {}).name || id);
 
-            let html = '<div class="smx-note">Each filled cell means the stream runs on that brick. Columns are ordered by how many streams share the brick; the bottom row counts them.</div>';
-            html += '<div class="smx-wrap"><table class="smx"><thead><tr><th class="smx-corner">Stream</th>';
+            let html = '<div class="smx-note">Each filled cell means the journey runs on that brick. Columns are ordered by how many journeys share the brick; the bottom row counts them.</div>';
+            html += '<div class="smx-wrap"><table class="smx"><thead><tr><th class="smx-corner">Customer Journey</th>';
             brickIds.forEach(id => {
                 html += `<th class="smx-col" title="${name(id)}"><a href="landing_pages/${id}.html" target="_blank"><span>${name(id)}</span></a></th>`;
             });
@@ -1780,10 +1780,10 @@
                     html += `<td class="smx-total">${used.size}</td></tr>`;
                 });
             });
-            html += '<tr class="smx-count-row"><th class="smx-row">Streams using the brick</th>';
+            html += '<tr class="smx-count-row"><th class="smx-row">Journeys using the brick</th>';
             brickIds.forEach(id => {
                 const n = brickUsage[id].length;
-                html += `<td class="smx-count" style="background:${heatOf(n)};color:${n / maxUse > 0.5 ? '#fff' : '#111827'}" title="${name(id)}: ${n} stream${n === 1 ? '' : 's'}">${n}</td>`;
+                html += `<td class="smx-count" style="background:${heatOf(n)};color:${n / maxUse > 0.5 ? '#fff' : '#111827'}" title="${name(id)}: ${n} journey${n === 1 ? '' : 's'}">${n}</td>`;
             });
             html += '<td></td></tr></tbody></table></div>';
             return html;
@@ -1827,7 +1827,7 @@
                     .map(([n, word]) => `<span><b>${n}</b> ${word}${n === 1 ? '' : 's'}</span>`).join('');
                 const outcomeList = outcomes.length
                     ? `<div style="margin-top: 20px;" class="stream-card-label">Outcomes</div><ul class="stream-outcomes">${outcomes.slice(0, 3).map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` +
-                      (outcomes.length > 3 ? `<div class="stream-more">+${outcomes.length - 3} more on the stream page</div>` : '')
+                      (outcomes.length > 3 ? `<div class="stream-more">+${outcomes.length - 3} more on the journey page</div>` : '')
                     : '<div class="stream-card-copy activity-muted">No outcomes listed.</div>';
                 const brickStrip = deps.length ? `
                     <div class="stream-bricks" style="margin-top: 24px"><span class="stream-brick-icons">${deps.map(dep => {
@@ -1883,7 +1883,7 @@
                 const pillColor = colorOf(brick.type);
                 const meta = linkedStreams.length
                     ? linkedStreams.map(item => item.name || item.id).join(', ')
-                    : 'Not linked to any stream.';
+                    : 'Not linked to any journey.';
                 return `
                     <a class="stream-pill" style="background-color: ${pillColor}; border-color: rgba(17,17,17,0.12);" target="_blank" href="landing_pages/${brick.id}.html" title="${meta}">
                         <img src="icons/${brick.id}.png" alt="" onerror="this.onerror=null;this.src='icons/brick.png'">
@@ -1912,14 +1912,14 @@
                         </div>
                     `).join('')}
                 <div class="stream-area">
-                    <div class="stream-area-title">Bricks Not Part Of Any Stream</div>
-                    ${showDescriptions ? '<div class="stream-group-copy">Implementation bricks currently not linked from any stream.</div>' : ''}
-                    <div class="stream-pills">${unusedBricks.length ? unusedBricks.map(brick => renderBrickAuditItem(brick, [])).join('') : '<span class="activity-muted">Every brick is linked to at least one stream.</span>'}</div>
+                    <div class="stream-area-title">Bricks Not Part Of Any Journey</div>
+                    ${showDescriptions ? '<div class="stream-group-copy">Implementation bricks currently not linked from any journey.</div>' : ''}
+                    <div class="stream-pills">${unusedBricks.length ? unusedBricks.map(brick => renderBrickAuditItem(brick, [])).join('') : '<span class="activity-muted">Every brick is linked to at least one journey.</span>'}</div>
                 </div>
                 <div class="stream-area">
-                    <div class="stream-area-title">Bricks In Two Or More Streams</div>
-                    ${showDescriptions ? '<div class="stream-group-copy">Implementation bricks reused across multiple streams.</div>' : ''}
-                    <div class="stream-pills">${reusedBricks.length ? reusedBricks.map(brick => renderBrickAuditItem(brick, brickUsage[brick.id] || [])).join('') : '<span class="activity-muted">No bricks are shared across two or more streams.</span>'}</div>
+                    <div class="stream-area-title">Bricks In Two Or More Journeys</div>
+                    ${showDescriptions ? '<div class="stream-group-copy">Implementation bricks reused across multiple journeys.</div>' : ''}
+                    <div class="stream-pills">${reusedBricks.length ? reusedBricks.map(brick => renderBrickAuditItem(brick, brickUsage[brick.id] || [])).join('') : '<span class="activity-muted">No bricks are shared across two or more journeys.</span>'}</div>
                 </div>
             `;
         }
@@ -2339,7 +2339,7 @@
             const tabs = [
                 {id: 'declared', label: 'Declared brick dependencies'},
                 {id: 'data', label: 'Brick dependencies via data assets'},
-                {id: 'streams', label: 'Brick dependencies via streams'}
+                {id: 'streams', label: 'Brick dependencies via journeys'}
             ];
             container.innerHTML = tabs.map(tab => `
                 <button class="dependency-subtab${activeDependencySubtab === tab.id ? ' active' : ''}" type="button" onclick="setDependencySubtab('${tab.id}')">
@@ -2437,7 +2437,7 @@
             const state = dependencyStateFor('declared');
             return `
                 <div class="dependency-controls">
-                    ${renderDependencyControlGroup('Product Streams', 'dependency-declared-stream-checkbox', catalog.streams, state.streamIds, renderStreamControlLabel)}
+                    ${renderDependencyControlGroup('Customer Journeys', 'dependency-declared-stream-checkbox', catalog.streams, state.streamIds, renderStreamControlLabel)}
                     ${renderDependencyControlGroup('Dependency Types', 'dependency-declared-type-checkbox', catalog.dependencyTypes, state.typeIds, renderTypeControlLabel)}
                     ${renderDependencyNodeLegend([
                 {fill: '#dbeafe', stroke: '#2563eb', label: 'Product brick'}
@@ -2478,10 +2478,10 @@
                             <span>Aggregate brick links</span>
                         </label>
                     </div>
-                    ${renderDependencyControlGroup('Product Streams', 'dependency-stream-stream-checkbox', catalog.streams, state.streamIds, renderStreamControlLabel)}
+                    ${renderDependencyControlGroup('Customer Journeys', 'dependency-stream-stream-checkbox', catalog.streams, state.streamIds, renderStreamControlLabel)}
                     ${renderDependencyControlGroup('Product Bricks', 'dependency-stream-brick-checkbox', catalog.bricks, state.brickIds, renderBrickControlLabel)}
                     ${renderDependencyNodeLegend([
-                {fill: '#fde68a', stroke: '#d97706', label: 'Product stream'},
+                {fill: '#fde68a', stroke: '#d97706', label: 'Customer journey'},
                 {fill: '#dbeafe', stroke: '#2563eb', label: 'Product brick'}
             ])}
                 </div>
@@ -3046,7 +3046,7 @@
                 {value: graph.scopedBrickCount, label: 'Scoped Bricks'},
                 {value: graph.edges.length, label: 'Declared Links'}
             ]);
-            renderDependencyGraph(graph, 'Select streams and dependency types to render declared brick dependencies.');
+            renderDependencyGraph(graph, 'Select journeys and dependency types to render declared brick dependencies.');
         }
 
         function renderDataDependencyGraph() {
@@ -3074,13 +3074,13 @@
             const aggregate = Boolean(aggregateToggle && aggregateToggle.checked);
             const graph = buildStreamDependencyGraph(catalog, selectedStreamIds, selectedBrickIds, aggregate);
             renderDependencySummary([
-                {value: selectedStreamIds.size, label: 'Streams'},
+                {value: selectedStreamIds.size, label: 'Customer Journeys'},
                 {value: selectedBrickIds.size, label: 'Bricks'},
-                {value: graph.edges.length, label: aggregate ? 'Shared Stream Links' : 'Stream Links'}
+                {value: graph.edges.length, label: aggregate ? 'Shared Journey Links' : 'Journey Links'}
             ]);
             renderDependencyGraph(graph, aggregate
-                ? 'Select at least two bricks sharing selected streams to render aggregated brick links.'
-                : 'Select bricks and streams to render stream dependency links.');
+                ? 'Select at least two bricks sharing selected journeys to render aggregated brick links.'
+                : 'Select bricks and journeys to render journey dependency links.');
         }
 
         function renderActiveDependencyGraph() {
@@ -3325,7 +3325,7 @@
                     <table class="matrix-table">
                         <thead>
                             <tr>
-                                <th class="matrix-corner">Stream</th>
+                                <th class="matrix-corner">Customer Journey</th>
                                 ${columns.map(column => `
                                     <th title="${column.name || column.id}">
                                         ${column.href ? `
@@ -3373,16 +3373,16 @@
                 if (source.kind === 'external' || target.kind === 'external') {
                     const title = deps.map(dep => {
                         if (dep.direction === 'stream_depends_on_external') {
-                            return 'Stream depends on external system: ' + dep.type;
+                            return 'Journey depends on external system: ' + dep.type;
                         }
                         if (dep.direction === 'external_supports_stream') {
-                            return 'External system supports stream dependency: ' + dep.type;
+                            return 'External system supports journey dependency: ' + dep.type;
                         }
                         if (dep.direction === 'external_depends_on_stream') {
-                            return 'External system depends on stream: ' + dep.type;
+                            return 'External system depends on journey: ' + dep.type;
                         }
                         if (dep.direction === 'stream_used_by_external') {
-                            return 'Stream is used by external system: ' + dep.type;
+                            return 'Journey is used by external system: ' + dep.type;
                         }
                         return dep.type;
                     }).join(', ');
@@ -3518,7 +3518,7 @@ ${tabs_script}
 <div>
     <div class="tab section-tabs">
         <button class="tablinks active" id="tab_bricks" onclick="openTab('bricks')">Bricks</button>
-        <button class="tablinks" id="tab_streams" onclick="openTab('streams')">Streams</button>
+        <button class="tablinks" id="tab_streams" onclick="openTab('streams')">Customer Journeys</button>
         <button class="tablinks" id="tab_data" onclick="openTab('data')">Data</button>
         <button class="tablinks" id="tab_dependencies" onclick="openTab('dependencies')">Dependencies</button>
     </div>
@@ -3549,9 +3549,9 @@ ${tabs_script}
     <div id="tab_content_streams" class="tabcontent">
         <div class="streams-panel">
             <div class="streams-toolbar">
-                <div class="stream-view-switch" role="group" aria-label="Stream view">
+                <div class="stream-view-switch" role="group" aria-label="Journey view">
                     <button type="button" class="stream-view-btn active" data-stream-view="cards" onclick="setStreamView('cards')">Cards</button>
-                    <button type="button" class="stream-view-btn" data-stream-view="matrix" onclick="setStreamView('matrix')">Stream × brick matrix</button>
+                    <button type="button" class="stream-view-btn" data-stream-view="matrix" onclick="setStreamView('matrix')">Journey × brick matrix</button>
                 </div>
                 <label class="streams-toggle" for="streamDescriptionToggle">
                     <input type="checkbox" checked id="streamDescriptionToggle" onchange="renderStreamsView()">
@@ -3577,20 +3577,20 @@ ${tabs_script}
     // The hero names the open tab: bricks (and their dependencies), streams or data assets.
     // Older sources title the bricks "Product Bricks & Streams"; keep just the bricks part.
     function updateHeroTitle(tabName) {
-        const bricksTitle = (bricksMetadata.title || 'Product Bricks').replace(/\s+(&|and)\s+Streams$/i, '');
+        const bricksTitle = (bricksMetadata.title || 'Product Bricks').replace(/\s+(&|and)\s+(Streams|Customer Journeys)$/i, '');
         const titles = {
-            streams: streamsMetadata.title || 'Product Streams',
+            streams: streamsMetadata.title || 'Customer Journeys',
             data: 'Data Assets'
         };
         const title = tabName === 'dependencies' ? 'Dependencies' : titles[tabName] || bricksTitle;
         document.getElementById('doc-title').innerText = title;
         const subtitles = {
-            streams: 'Streams are the end-to-end outcomes this domain delivers. Each card shows what a stream achieves and how large it is; the matrix shows which bricks every stream runs on and which bricks many streams share.',
+            streams: 'Customer journeys show how someone gets something done from start to finish, and which bricks make it work. Each card shows what a journey achieves and how large it is; the matrix shows which bricks every journey runs on and which bricks many journeys share.',
             data: 'The data assets behind the domain: what each one holds, which bricks own or read it, and how it is grouped.',
-            dependencies: 'How bricks, streams and data assets depend on each other, as a diagram you can filter.'
+            dependencies: 'How bricks, journeys and data assets depend on each other, as a diagram you can filter.'
         };
         document.getElementById('doc-description').innerText = subtitles[tabName] ||
-            'Product bricks connect customer and business needs to concrete implementation building blocks. This page shows an overview of the brick landscape, dependencies, streams, and delivery structure behind the domain.';
+            'Product bricks connect customer and business needs to concrete implementation building blocks. This page shows an overview of the brick landscape, dependencies, journeys, and delivery structure behind the domain.';
     }
 
     updateHeroTitle('bricks');

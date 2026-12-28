@@ -1,6 +1,6 @@
 ---
 name: gpa-product-bricks-review
-description: "Use in the Productscape project when reviewing `_config/product-domains/**` product bricks, product streams, data assets, layered modules, dependencies, external systems, and implementation traceability before editing the model; save the review in the domain root `REVIEW.md`."
+description: "Use in the Productscape project when reviewing `_config/product-domains/**` product bricks, customer journeys, data assets, layered modules, dependencies, external systems, and implementation traceability before editing the model; save the review in the domain root `REVIEW.md`."
 ---
 
 Read [workspace paths](../_references/workspace.md) when using this skill in a separate data repository.
@@ -9,7 +9,7 @@ Read [workspace paths](../_references/workspace.md) when using this skill in a s
 
 ## Purpose
 
-Review the implementation-facing product architecture of a Productscape domain. The goal is to find gaps in product bricks, streams, modules, dependencies, data assets, and ownership in `_config/product-domains/<group>/<domain>/REVIEW.md` so a later editing pass can improve `_config/product-domains/<group>/<domain>/product-bricks/` and related source files.
+Review the implementation-facing product architecture of a Productscape domain. The goal is to find gaps in product bricks, customer journeys, modules, dependencies, data assets, and ownership in `_config/product-domains/<group>/<domain>/REVIEW.md` so a later editing pass can improve `_config/product-domains/<group>/<domain>/product-bricks/` and related source files.
 
 Resolve the domain ID with `_wiring/domain_paths.py` to find its current group. Group names can change; keep reviews in the resolved domain folder.
 
@@ -27,13 +27,13 @@ Read these files before reviewing:
 
 Run `scripts/validate-domain-model.py <domain>` when useful to catch deterministic reference issues, then continue with qualitative architecture review.
 
-Do not review product-brick or stream `*-evidence.json` files in this skill. Keep traceability review to the source model links among customers, product deployments, product streams, product bricks, and data assets.
+Do not review product-brick or customer journey `*-evidence.json` files in this skill. Keep traceability review to the source model links among customers, product deployments, customer journeys, product bricks, and data assets.
 
 ## Workflow
 
-1. Build an inventory of root groups, subgroups, bricks, streams, modules, data assets, and external systems.
+1. Build an inventory of root groups, subgroups, bricks, customer journeys, modules, data assets, and external systems.
 2. Check whether the brick taxonomy reflects durable product and platform capabilities rather than screens, epics, or implementation tasks.
-3. Trace important customer jobs and product streams to the bricks, modules, data assets, and external systems needed to deliver them.
+3. Trace important customer jobs and customer journeys to the bricks, modules, data assets, and external systems needed to deliver them.
 4. Review data ownership and dependency realism, especially for regulated, financial, safety, marketplace, identity, analytics, and operational data.
 5. Return edit-ready findings with affected IDs and suggested modeling direction.
 6. Write the review to `_config/product-domains/<group>/<domain>/REVIEW.md` under a `## Product Bricks Review` section.
@@ -72,12 +72,12 @@ Do not review product-brick or stream `*-evidence.json` files in this skill. Kee
 - Check external systems for explicit interface, dependency reason, and module-level connection.
 - Avoid over-modeling every possible relationship; focus on dependencies that shape ownership, delivery, reliability, or risk.
 
-### Product Streams
+### Customer Journeys
 
-- Verify streams are outcome-based customer or business flows, not just groups of bricks.
-- Check that each stream has realistic outcomes, flow steps, pain points or key facts where the schema supports them, and dependencies that explain how value is delivered.
-- Trace stream brick dependencies back to existing product-brick IDs.
-- Look for important customer jobs without a stream, streams with no customer or KPI relevance, and steps that skip operational reality.
+- Verify customer journeys are outcome-based customer or business flows, not just groups of bricks.
+- Check that each customer journey has realistic outcomes, flow steps, pain points or key facts where the schema supports them, and dependencies that explain how value is delivered.
+- Trace customer journey brick dependencies back to existing product-brick IDs.
+- Look for important customer jobs without a customer journey, customer journeys with no customer or KPI relevance, and steps that skip operational reality.
 - Confirm external-system dependencies are used where value delivery crosses company or platform boundaries.
 
 ### Data Assets
@@ -90,8 +90,8 @@ Do not review product-brick or stream `*-evidence.json` files in this skill. Kee
 
 ### Traceability
 
-- Trace strategic insights and customer jobs to streams and bricks.
-- Use `customers/links.json` as domain context when it helps judge whether streams and bricks reflect real product surfaces, market mechanics, or partner ecosystems.
+- Trace strategic insights and customer jobs to customer journeys and bricks.
+- Use `customers/links.json` as domain context when it helps judge whether customer journeys and bricks reflect real product surfaces, market mechanics, or partner ecosystems.
 - Trace bricks to delivery/product-deployment surfaces.
 - Identify architecture claims that need clearer modeling, especially scale, reliability, payment, compliance, safety, marketplace, or AI/ML claims.
 
@@ -106,10 +106,10 @@ Do not review product-brick or stream `*-evidence.json` files in this skill. Kee
 
 Write the review to `_config/product-domains/<group>/<domain>/REVIEW.md`:
 
-1. `Architecture assessment`: 3-6 bullets on brick realism, stream coherence, data quality, and implementation readiness.
+1. `Architecture assessment`: 3-6 bullets on brick realism, customer journey coherence, data quality, and implementation readiness.
 2. `Critical findings`: issues that block reliable editing, generation, or coherent architecture.
-3. `Model-quality findings`: missing, vague, duplicated, overloaded, or poorly related bricks/streams/data assets.
-4. `Traceability findings`: broken or weak links to customers, product deployments, streams, or data.
+3. `Model-quality findings`: missing, vague, duplicated, overloaded, or poorly related bricks/customer journeys/data assets.
+4. `Traceability findings`: broken or weak links to customers, product deployments, customer journeys, or data.
 5. `Edit backlog`: concrete source changes with file paths, IDs, and expected improvement.
 
 For each finding, include severity, source path and ID, why it matters, and suggested direction for a later editing pass.

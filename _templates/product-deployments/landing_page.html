@@ -916,7 +916,7 @@ ${tabs_script}
             <button class="tablinks active" id="tab_overview" onclick="openTab('overview')">Overview</button>
             <button class="tablinks" id="tab_customers" onclick="openTab('customers')">Customers</button>
             <button class="tablinks" id="tab_jobs" onclick="openTab('jobs')">Customer Jobs</button>
-            <button class="tablinks" id="tab_streams" onclick="openTab('streams')">Streams</button>
+            <button class="tablinks" id="tab_streams" onclick="openTab('streams')">Customer Journeys</button>
             <button class="tablinks" id="tab_ChannelsTab" onclick="openTab('ChannelsTab')"></button>
             <button class="tablinks" id="tab_BricksTab" onclick="openTab('BricksTab')"></button>
             <button class="tablinks" id="tab_DependenciesTab" onclick="openTab('DependenciesTab')"></button>
@@ -993,7 +993,7 @@ ${tabs_script}
         document.getElementById('tab_DependenciesTab').innerText = 'Dependencies (' + dependencyCount + ')';
         document.getElementById('tab_customers').innerText = 'Customers (' + productCustomers.length + ')';
         document.getElementById('tab_jobs').innerText = 'Customer Jobs (' + productJobs.length + ')';
-        document.getElementById('tab_streams').innerText = 'Streams (' + productStreams.length + ')';
+        document.getElementById('tab_streams').innerText = 'Customer Journeys (' + productStreams.length + ')';
     }
 
     function addChannels() {
@@ -1610,9 +1610,9 @@ ${tabs_script}
 
     function renderJobsTab() {
         let html = '<div class="pl-section"><div class="pl-section-title">Customer jobs this product supports</div>';
-        html += '<div class="pl-section-note">Jobs of the primary customers with at least one step that needs a stream or brick this product ships.</div>';
+        html += '<div class="pl-section-note">Jobs of the primary customers with at least one step that needs a journey or brick this product ships.</div>';
         if (!productJobs.length) {
-            html += '<div class="activity-muted">No customer job steps reference this product\'s streams or bricks.</div>';
+            html += '<div class="activity-muted">No customer job steps reference this product\'s journeys or bricks.</div>';
         } else {
             html += '<div class="pl-cards">' + productJobs.map(job => {
                 let card = '<div class="pl-card">';
@@ -1628,15 +1628,15 @@ ${tabs_script}
     }
 
     function renderStreamsTab() {
-        let html = '<div class="pl-section"><div class="pl-section-title">Streams this product takes part in</div>';
-        html += '<div class="pl-section-note">Streams composed of at least one brick this product deploys.</div>';
+        let html = '<div class="pl-section"><div class="pl-section-title">Journeys this product takes part in</div>';
+        html += '<div class="pl-section-note">Journeys composed of at least one brick this product deploys.</div>';
         if (!productStreams.length) {
-            html += '<div class="activity-muted">No streams use this product\'s bricks.</div>';
+            html += '<div class="activity-muted">No journeys use this product\'s bricks.</div>';
         } else {
             html += '<div class="pl-cards">' + productStreams.map(stream => {
                 let card = '<a class="pl-card" target="_blank" rel="noopener noreferrer" href="../../product-bricks/stream_pages/' + escapeHtml(stream.id) + '.html">';
                 card += '<div class="pl-card-head"><img class="pl-card-icon" src="../../product-bricks/icons/' + escapeHtml(stream.icon || 'stream.png') + '" alt="" onerror="this.onerror=null;this.src=\'../../product-bricks/icons/stream.png\'">';
-                card += '<div><div class="pl-card-meta">' + escapeHtml(stream.group || 'Stream') + '</div><div class="pl-card-title">' + escapeHtml(stream.name) + '</div></div></div>';
+                card += '<div><div class="pl-card-meta">' + escapeHtml(stream.group || 'Customer Journey') + '</div><div class="pl-card-title">' + escapeHtml(stream.name) + '</div></div></div>';
                 if (stream.description) card += '<div class="pl-card-copy pl-clamp">' + escapeHtml(stream.description) + '</div>';
                 card += '<div class="pl-card-label">Uses ' + stream.bricksUsed.length + ' of this product\'s bricks</div>';
                 card += '<div class="pl-tags">' + stream.bricksUsed.map(id => '<span class="pl-tag">' + escapeHtml(brickNameById(id)) + '</span>').join('') + '</div>';
@@ -1697,7 +1697,7 @@ ${tabs_script}
         const tiles = [
             ['Customers', productCustomers.length, 'customers'],
             ['Customer jobs', productJobs.length, 'jobs'],
-            ['Streams', productStreams.length, 'streams'],
+            ['Customer Journeys', productStreams.length, 'streams'],
             ['Channels', channels.length, 'ChannelsTab'],
             ['Bricks', bricks.length, 'BricksTab'],
             ['Shared bricks', shared, 'BricksTab'],
@@ -1717,9 +1717,9 @@ ${tabs_script}
             overviewChip('#jobs', CUSTOMER_ICONS + (job.customerIcon || 'customer.png'), CUSTOMER_ICONS + 'customer.png',
                 job.jobName, job.customerName + ' · ' + job.steps.length + (job.steps.length === 1 ? ' step' : ' steps'), false),
             'jobs', 'No customer job steps reference this product.'), '');
-        html += overviewPanel('Streams', 'streams', productStreams.length, overviewChipList(productStreams, stream =>
+        html += overviewPanel('Customer Journeys', 'streams', productStreams.length, overviewChipList(productStreams, stream =>
             overviewChip('../../product-bricks/stream_pages/' + stream.id + '.html', '../../product-bricks/icons/' + (stream.icon || 'stream.png'),
-                '../../product-bricks/icons/stream.png', stream.name, stream.bricksUsed.length + ' of its bricks', true), 'streams', 'No streams use this product\'s bricks.'), '');
+                '../../product-bricks/icons/stream.png', stream.name, stream.bricksUsed.length + ' of its bricks', true), 'streams', 'No journeys use this product\'s bricks.'), '');
         html += '</div>';
 
         html += '<div class="ov-section-title">How it ships</div><div class="ov-grid">';

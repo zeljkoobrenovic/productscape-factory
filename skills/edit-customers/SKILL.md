@@ -1,6 +1,6 @@
 ---
 name: edit-customers
-description: "Create or edit customer data for a product domain: customer groups, personas, jobs-to-be-done (JTBD), customer journey stories, KPI pyramids, per-customer product strategy, customer insights, and external reference links. Use when adding a customer segment, refining a persona, writing JTBD/journeys, building KPI pyramids, adding sourced insights, or curating external links in _config/product-domains/group/domain/customers/customers.json, insights.json, and links.json. Keeps customer IDs consistent across products and insights."
+description: "Create or edit customer data for a product domain: customer groups, personas, jobs-to-be-done (JTBD), adoption journeys, KPI pyramids, per-customer product strategy, customer insights, and external reference links. Use when adding a customer segment, refining a persona, writing JTBD/adoption journeys, building KPI pyramids, adding sourced insights, or curating external links in _config/product-domains/group/domain/customers/customers.json, insights.json, and links.json. Keeps customer IDs consistent across products and insights."
 ---
 
 Read [workspace paths](../_references/workspace.md) when using this skill in a separate data repository.
@@ -20,9 +20,9 @@ Target files (per domain):
 **Read the existing files and the customer schema before editing.** Optionally
 compare `ride-sharing-marketplace` in productscape-examples for modeling depth.
 
-For portraits, job/journey images or relationship maps, follow
+For portraits, job/adoption-journey images or relationship maps, follow
 [Productscape illustrations](../_references/illustrations.md) and use the Gemini
-API scripts. Apply `--lightweight` to jobs and journeys when only level-1 overviews
+API scripts. Apply `--lightweight` to jobs and adoption journeys when only level-1 overviews
 are requested; preserve exclusions such as KPI and product-brick icons.
 
 ## Method (what good looks like)
@@ -38,16 +38,16 @@ are requested; preserve exclusions such as KPI and product-brick icons.
 ### Jobs-to-be-done
 - Write jobs as outcome progress ("Book a reliable ride for a time-sensitive trip"),
   never "use feature X".
-- Break each into real steps with decisions, frictions, and the streams/capabilities
+- Break each into real steps with decisions, frictions, and the customer journeys/capabilities
   that support them.
 - `Discovery` = awareness before use; `Evaluation` = the decide-before-trial step.
   Neither is in-product browsing/search.
 
-### Journeys
-- **A journey story is the customer's adoption journey WITH THE PRODUCT, not a
+### Adoption journeys
+- **An adoption journey is the customer's journey WITH THE PRODUCT, not a
   walkthrough of doing their job.** The single most common mistake is writing a
   task-execution narrative (e.g. "prepare tender → run bids → award → publish") —
-  that content belongs in JTBD steps or streams, never in journey stages.
+  that content belongs in JTBD steps or customer journeys, never in adoption journey stages.
 - **Stages are fixed — use exactly these six, in this order, as the `stage` values:**
   `Trigger`, `Discovery`, `Evaluation`, `Trial`, `Engagement`, `Retention`.
   - `Trigger` — the pain/event that starts the search (not a work task).
@@ -163,7 +163,7 @@ and never present an assumption as sourced.
   "media": []
 }
 ```
-> `steps[].streamsNeeded[].id` must reference a real stream id in
+> `steps[].streamsNeeded[].id` must reference a real customer journey id in
 > `product-stream.json` (or a brick id in `product-bricks.json`). Keep `name` in sync.
 
 ### customerJourneyStories[] item
@@ -186,7 +186,7 @@ and never present an assumption as sourced.
 }
 ```
 
-> The six stages above are the fixed adoption-journey model (see "Journeys").
+> The six stages above are the fixed adoption-journey model (see "Adoption journeys").
 > Do not invent task-phase stage names like "Preparation", "Tender", or "Award".
 
 ### kpiPyramids
@@ -307,9 +307,9 @@ When you add/rename a **persona id**, update references in:
 - `customers/insights.json` → `items[].linkedCustomers[].customerId`
 
 When you add/rename a **JTBD id**, update `linkedJobIds` in the same persona's
-journeys and `jobIds` in insights. When you change a **KPI name**, update the persona's
-`productStrategy` northStar/supporting (these link by name; insights link by `kpiIds`). When a JTBD step needs a stream that doesn't exist yet, either
-add the stream (`edit-streams`) or point at an existing brick id.
+adoption journeys and `jobIds` in insights. When you change a **KPI name**, update the persona's
+`productStrategy` northStar/supporting (these link by name; insights link by `kpiIds`). When a JTBD step needs a customer journey that doesn't exist yet, either
+add the customer journey (`edit-streams`) or point at an existing brick id.
 
 ## After editing
 

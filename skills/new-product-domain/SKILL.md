@@ -1,6 +1,6 @@
 ---
 name: new-product-domain
-description: "Create and author a complete product domain using Productscapes: research, customers, strategy, products, bricks, streams, data assets, competition, and validation. Use for a new domain from scratch; use the artifact skills for narrower edits."
+description: "Create and author a complete product domain using Productscapes: research, customers, strategy, products, bricks, customer journeys, data assets, competition, and validation. Use for a new domain from scratch; use the artifact skills for narrower edits."
 ---
 
 # New product domain
@@ -36,7 +36,7 @@ source URLs. Do not invent facts, statistics, or implementation evidence.
 ## Author in dependency order
 
 1. Use `set-domain-strategy` for the brief, scope, customer value, and strategic horizons.
-2. Use `edit-customers` for customer groups, personas, JTBD, journeys, measurable KPIs,
+2. Use `edit-customers` for customer groups, personas, JTBD, adoption journeys, measurable KPIs,
    customer strategy, insights, and relationships. Establish the customer and job IDs.
 3. Use `edit-product-bricks` for buildable capabilities and their layered modules.
 4. Use `edit-streams` to connect customer outcomes with bricks and external systems.
@@ -54,7 +54,7 @@ instead of adding parallel fields from older examples.
 
 When the user asks for illustrations, follow [Productscape illustrations](../_references/illustrations.md)
 and use the repository's Gemini API scripts. Honor lightweight mode and explicit
-exclusions; job/journey level 1 means overview images only. Generate a requested
+exclusions; job/adoption-journey level 1 means overview images only. Generate a requested
 domain illustration with `images my-domain --kind overview`. Check the project's
 `.env` before treating an unset environment key as a missing credential.
 

@@ -584,8 +584,8 @@ def validate_journey_stages(domain_dir, warnings):
                 bad = [stage for stage in stages if stage not in JOURNEY_STAGES]
                 if bad:
                     warnings.append(
-                        f"{domain_dir.name}: journey '{story.get('id')}' uses non-standard stage(s) {bad}; "
-                        f"journeys model product adoption with stages {JOURNEY_STAGES}")
+                        f"{domain_dir.name}: adoption journey '{story.get('id')}' uses non-standard stage(s) {bad}; "
+                        f"adoption journeys model product adoption with stages {JOURNEY_STAGES}")
 
 
 def validate_relations(domain_dir, errors):
