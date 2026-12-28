@@ -217,8 +217,6 @@ def sidebar_sections(domain_id):
                  for section in members if section and (section['groups'] or section.get('single'))]
     # Single pages listed directly under "More", without a collapsible list.
     sections += [
-        {'id': 'residuality', 'title': 'Stress Test', 'link': '../residuality/index.html',
-         'icon': 'icons/residuality.png', 'groups': [], 'category': 'More'},
         {'id': 'external-links', 'title': 'External Links', 'link': '../customers/index.html#links',
          'icon': '../customers/icons/link.png', 'groups': [], 'category': 'More'},
     ]

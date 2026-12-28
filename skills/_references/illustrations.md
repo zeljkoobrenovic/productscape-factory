@@ -6,8 +6,8 @@ Use the repository's Gemini API scripts in `_config/scripts/image-generation/`
 for Productscape illustrations. Run them through `python3 productscapes.py images`
 from the data project, or invoke the relevant script with `--project` or
 `--domain-dir` when its additional options are needed. This applies to domain and
-deployment overviews, portraits, jobs, adoption journeys, relationship maps, stress
-scenarios, tutorials and offerings.
+deployment overviews, portraits, jobs, adoption journeys, relationship maps,
+tutorials and offerings.
 
 Do not substitute the generic imagegen skill, built-in `image_gen`, an OpenAI image
 script or a custom image-generation runner unless the user explicitly chooses a
@@ -50,7 +50,7 @@ For `--show-prompts`, `--scene`, `--model`, or `--api-key-env`, invoke the relev
 script directly; the public CLI does not forward every generator option.
 
 The toolkit's `run.sh <domain-folder> --lightweight` wrapper runs portraits,
-job/adoption-journey overviews, relationships, stress scenarios and tutorial imagery. It
+job/adoption-journey overviews, relationships and tutorial imagery. It
 omits general KPI/product-brick icon generation. This wrapper does not produce
 the domain overview; add `--kind overview` separately when requested.
 

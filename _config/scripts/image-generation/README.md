@@ -27,7 +27,6 @@ Sources live in `_config/product-domains/<group>/<domain-id>/`. All image script
 - patches `media` entries in JSON if missing or stale
 - supports `--lightweight` JTBD and journey runs that create only job/journey overviews, without creating step/stage targets or media references
 - generates one rich, square customer-role portrait per customer in the same colored cartoon style as the customer-relations overview, saves it in `customers/icons/`, and updates the existing `icon` field
-- generates one Gemini Nano Banana illustration for every residuality stressor, writes it into `residuality/media/`, and patches the stressor's `media` entry
 - illustrates tutorial concepts, the introduction, participant maps, and walkthrough overviews; saves images and prompts in `tutorial/media/` and updates their `media` entries in `tutorial/tutorial.json`
 - illustrates each Value & Growth offering; saves images and prompts in `business/media/` and links one `image` per segment in `business/value-growth.json`
 - draws one high-level overview of each domain (its products and building blocks inside, its customers, external systems, and competitors outside) and saves it with its prompt and alt text in `start/media/`
@@ -330,16 +329,7 @@ bash _config/scripts/image-generation/run.sh \
 
 The folder can be an absolute path or a path relative to the directory where you run the command. It must identify `<project>/_config/product-domains/<group>/<domain-id>/`. The wrapper derives `PRODUCTSCAPES_PROJECT` from that folder, overriding any inherited value, so it works from another directory without a separate project setting. Missing folders and paths outside this layout are rejected before any generator runs.
 
-The wrapper runs customer portraits first, then JTBD, journeys, relations, and residuality images. Full runs also generate the remaining domain icons. Lightweight mode still includes one portrait per customer. The general `generate_missing_domain_icons_gemini_nanobanana_api.py` script delegates customer work to the same portrait generator when run directly; the wrapper passes `--skip-customer-icons` to avoid repeating that work. KPI, start-page, brick, and capability icons retain their existing monochrome style.
-
-Residuality stressor images via Gemini Nano Banana API:
-
-```bash
-export GEMINI_API_KEY=...
-python3 _config/scripts/image-generation/generate_residuality_images_gemini_nanobanana_api.py --dry-run
-python3 _config/scripts/image-generation/generate_residuality_images_gemini_nanobanana_api.py --domain ride-sharing-marketplace --limit 2
-python3 _config/scripts/image-generation/generate_residuality_images_gemini_nanobanana_api.py --domain ride-sharing-marketplace --overwrite
-```
+The wrapper runs customer portraits first, then JTBD, journeys, and relations images. Full runs also generate the remaining domain icons. Lightweight mode still includes one portrait per customer. The general `generate_missing_domain_icons_gemini_nanobanana_api.py` script delegates customer work to the same portrait generator when run directly; the wrapper passes `--skip-customer-icons` to avoid repeating that work. KPI, start-page, brick, and capability icons retain their existing monochrome style.
 
 Useful flags:
 
@@ -367,10 +357,6 @@ Useful flags:
   - one square role illustration per customer, referenced through `customer.icon`
   - files in `customers/icons/`, preserving colors, filled whites, and margins
   - no customer `media` entries or changes to JTBD/journey media
-- `generate_residuality_images_gemini_nanobanana_api.py` creates:
-  - one landscape illustration per `stressors[]` item
-  - files named `residuality/media/stressor-<stressor-id>.<format>` using the image format returned by Gemini
-  - an image `media` entry on each generated stressor for the residuality page
 
 ## Notes
 

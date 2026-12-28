@@ -32,7 +32,7 @@ sh _wiring/product-domains/run.sh \
 
 The runner forwards its arguments to `python3 productscapes.py build`. It also
 accepts `--sections start customers products product-bricks competition value-growth
-residuality tutorial` and `--verbose`. Choose a domain or pass `--all`; running without a
+tutorial` and `--verbose`. Choose a domain or pass `--all`; running without a
 selection reports the missing input.
 
 ## Generate one section
@@ -45,7 +45,7 @@ python3 _wiring/product-domains/generate-customers-docs.py \
 ```
 
 The same options work for start, customers, products, product bricks,
-competition, value-growth, residuality, and tutorial generators. The `products` generator publishes to
+competition, value-growth, and tutorial generators. The `products` generator publishes to
 the `product-deployments` section.
 
 | Input | Default or behavior |

@@ -2,7 +2,7 @@
 
 Reusable skills and scripts for turning product-domain research into structured
 JSON and a static website: customers, jobs to be done, strategy, products, product
-bricks, customer journeys, data assets, competition, value and growth, residuality stress tests, and
+bricks, customer journeys, data assets, competition, value and growth, and
 beginner tutorials.
 
 **Requires Python 3.10+ and Git.** Creating, validating, and building domains uses
@@ -84,7 +84,7 @@ For builds, a domain folder path also selects its data project automatically.
 | `images ID --kind deployments` | Generate the products-to-channels deployment map for the products page |
 
 The CLI builds a domain in this order: start, customers, products, product bricks
-(including customer journeys and data), competition, value-growth, residuality, tutorial. It also renders
+(including customer journeys and data), competition, value-growth, tutorial. It also renders
 the evidence explorer and optional project start packages. Output goes under
 `docs/<group>/<domain-id>/`, with a catalog at `docs/index.html`. When the project
 has an `overview` start package, `docs/index.html` redirects to

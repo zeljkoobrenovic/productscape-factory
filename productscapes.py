@@ -17,7 +17,7 @@ import project_paths
 from tutorial_model import validate_tutorial
 from value_growth_model import validate_value_growth
 
-SECTIONS = ('start', 'customers', 'products', 'product-bricks', 'competition', 'value-growth', 'residuality', 'tutorial')
+SECTIONS = ('start', 'customers', 'products', 'product-bricks', 'competition', 'value-growth', 'tutorial')
 # Groups whose domains build normally but stay out of the shared site index.
 UNLISTED_GROUPS = frozenset({'hidden'})
 REQUIRED = (
@@ -255,7 +255,6 @@ def images(args):
         'jtbd': 'generate_jtbd_images_gemini_nanobanana_api.py',
         'journey': 'generate_journey_images_gemini_nanobanana_api.py',
         'relations': 'generate_customer_relations_images_gemini_nanobanana_api.py',
-        'residuality': 'generate_residuality_images_gemini_nanobanana_api.py',
         'icons': 'generate_missing_domain_icons_gemini_nanobanana_api.py',
         'overview': 'generate_domain_overview_image_gemini_nanobanana_api.py',
         'deployments': 'generate_deployment_overview_image_gemini_nanobanana_api.py',
@@ -316,7 +315,7 @@ def main():
     kpis.set_defaults(action=lambda args: run_script('skills/scripts/check-kpi-pyramids.py', [args.domain], args.project))
     media = commands.add_parser('images', parents=[common], help='Optional Gemini image generation (requires credentials).')
     media.add_argument('domain')
-    media.add_argument('--kind', choices=('jtbd', 'journey', 'relations', 'residuality', 'icons', 'tutorial', 'offerings', 'overview', 'deployments', 'all'), default='all')
+    media.add_argument('--kind', choices=('jtbd', 'journey', 'relations', 'icons', 'tutorial', 'offerings', 'overview', 'deployments', 'all'), default='all')
     media.add_argument('--dry-run', action='store_true')
     media.add_argument('--lightweight', action='store_true')
     existing = media.add_mutually_exclusive_group()

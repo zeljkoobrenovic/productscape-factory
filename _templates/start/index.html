@@ -855,7 +855,7 @@
         let html = '';
         let matches = 0;
         sections.forEach(section => {
-            // A section without pages is a single link, e.g. Stress Test under More.
+            // A section without pages is a single link, e.g. External Links under More.
             if (!section.items.length) {
                 if (query && !section.title.toLowerCase().includes(query)) return;
                 if (query) matches++;
