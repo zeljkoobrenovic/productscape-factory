@@ -38,7 +38,7 @@ dirty worktree before regenerating.
 | Competition | `business/competition.json` | `generate-competition-docs.py` |
 | Value & Growth (optional) | `business/value-growth.json` | `generate-value-growth-docs.py` |
 | Beginner tutorial (optional, no evidence/model references required) | `tutorial/tutorial.json` | `generate-tutorial-docs.py` |
-| Stress scenarios (optional) | `residuality/residuality.json` | none: validated here, shown on the Stress test page of a unified architecture |
+| Stress scenarios (optional) | `residuality/residuality.json` | none: validated here, shown on the Stress test page of a hybrid architecture |
 | Domain brief | `_domain/DOMAIN.md` | (narrative, not generated) |
 
 ## Names on the site and names in the files

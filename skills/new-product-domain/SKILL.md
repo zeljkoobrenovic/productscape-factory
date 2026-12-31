@@ -44,7 +44,7 @@ source URLs. Do not invent facts, statistics, or implementation evidence.
 6. Use `edit-products` for customer-facing products and their deployment channels.
 7. Use `edit-competition` for a sourced competitive landscape. Add evidence references
    where real evidence exists. Author stress scenarios
-   (`residuality/residuality.json`) only when a unified architecture will use them.
+   (`residuality/residuality.json`) only when a hybrid architecture will use them.
 
 Read the relevant skill when entering its phase. Reconcile earlier artifacts when
 later authoring changes an ID or relationship. The current deployment schema maps
